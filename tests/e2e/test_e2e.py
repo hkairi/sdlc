@@ -671,5 +671,127 @@ class ProjetNode(ProjetExistantE2E, unittest.TestCase):
         self.assertTrue(os.path.isfile(self.path("docs", "metrics", "history.jsonl")))
 
 
+# ---------------------------------------------------------------------------
+# Gabarit de design et revue EGM (change egm-artifact-bridge-v1)
+# ---------------------------------------------------------------------------
+class GabaritEtRevueEGMTest(unittest.TestCase):
+    """Assertions documentaires du pont d'artefacts EGM.
+
+    Ces tests ne lancent pas de session EGM : ils vérifient que le gabarit, la
+    grille, la skill et le workflow portent les règles gelées, et que la règle de
+    validité d'un rapport accepte bien le format réel du rapport de compréhension.
+    """
+
+    SECTIONS = [
+        "## 1. Problème et contexte",
+        "## 2. Objectifs et non-objectifs",
+        "## 3. Conception proposée",
+        "## 4. Interfaces et exigences",
+        "## 5. Alternatives considérées",
+        "## 6. Risques, limites et questions ouvertes",
+    ]
+    RUBRIQUES = [
+        "## 1. Scénarios manquants",
+        "## 2. Cas limites",
+        "## 3. Gestion des erreurs",
+        "## 4. Sécurité",
+        "## 5. Accessibilité (RGAA / WCAG)",
+        "## 6. Cohérence avec les ADR",
+        "## 7. Cohérence avec les exigences non fonctionnelles",
+        "## 8. Traçabilité et testabilité",
+        "## 9. Impacts recette, déploiement, exploitation",
+    ]
+
+    @staticmethod
+    def _headings(text):
+        return [line.rstrip() for line in text.splitlines() if line.startswith("## ")]
+
+    @staticmethod
+    def _rapport_valide(text):
+        """Règle documentée : non blanc, et titre `# ` ou ligne de libellé `**…**`."""
+        if not text.strip():
+            return False
+        for line in text.splitlines():
+            nu = line.strip()
+            if line.startswith("# "):
+                return True
+            if nu.startswith("**") and nu.endswith("**") and len(nu) > 4:
+                return True
+        return False
+
+    def setUp(self):
+        self.gabarit = read(os.path.join(REPO_ROOT, "templates", "docs", "design.md"))
+        self.grille = read(os.path.join(
+            REPO_ROOT, ".agents", "skills", "spec-review",
+            "references", "grille-contestation.md"))
+        self.skill = read(os.path.join(
+            REPO_ROOT, ".agents", "skills", "spec-review", "SKILL.md"))
+        self.workflow = read(os.path.join(
+            REPO_ROOT, "docs", "conception", "workflow-sdlc.md"))
+
+    def test_01_gabarit_six_sections_francaises(self):
+        self.assertEqual([h for h in self._headings(self.gabarit)
+                          if h.split(". ", 1)[0].lstrip("# ").isdigit()],
+                         self.SECTIONS)
+        self.assertIn("Problème et contexte", self.gabarit)
+        self.assertIn("Objectifs et non-objectifs", self.gabarit)
+
+    def test_02_gabarit_sans_titre_de_plan(self):
+        self.assertNotIn("## Detailed Implementation Plan", self.gabarit)
+        self.assertIn("Detailed Implementation Plan", self.gabarit)
+        self.assertIn("six sections", self.gabarit)
+
+    def test_03_perimetre_en_sous_section(self):
+        self.assertIn("### 3.1 Périmètre des fichiers autorisés", self.gabarit)
+        self.assertNotIn("## 7.", self.gabarit)
+
+    def test_04_grille_conserve_neuf_rubriques(self):
+        headings = self._headings(self.grille)
+        for titre in self.RUBRIQUES:
+            self.assertIn(titre, headings)
+        self.assertEqual(len([h for h in headings if h in self.RUBRIQUES]), 9)
+
+    def test_05_bloc_egm_avant_le_verdict(self):
+        grille = self.grille
+        egm = grille.index("## Références complémentaires EGM")
+        verdict = grille.index("## Verdict")
+        self.assertLess(grille.index(self.RUBRIQUES[-1]), egm)
+        self.assertLess(egm, verdict)
+        for colonne in ("Rapport", "Run", "Identifiant", "Traitement",
+                        "Acceptation du responsable du gate"):
+            self.assertIn(colonne, grille[egm:verdict])
+
+    def test_06_skill_porte_les_regles_du_pont(self):
+        flat = " ".join(self.skill.split())
+        for extrait in ("paths.templates", "docs/design.md", "provider(model_id)",
+                        "restreint", "Severity", "🔴 Blocker", "non mesuré",
+                        "run de rang le plus élevé", "tous les runs conservés",
+                        "c'est l'orchestrateur qui écrit"):
+            self.assertIn(extrait, flat)
+
+    def test_07_regle_de_validite_des_rapports(self):
+        comprehension = (
+            "**What this proposes**\n\nDécrire la proposition.\n\n"
+            "**How the existing system works, per this document**\n\nDécrire.\n")
+        self.assertTrue(self._rapport_valide(comprehension))
+        self.assertFalse(self._rapport_valide(""))
+        self.assertFalse(self._rapport_valide("   \n\n"))
+        self.assertTrue(self._rapport_valide("# Rapport\n\ntexte"))
+        self.assertFalse(self._rapport_valide("texte sans titre ni libellé"))
+        flat = " ".join(self.skill.split())
+        self.assertIn("soit un titre Markdown", flat)
+        self.assertIn("soit une ligne de libellé en gras", flat)
+        self.assertIn("sans titre ni libellé en gras, est invalide", flat)
+
+    def test_08_workflow_documente_le_parcours(self):
+        self.assertIn("### 5.1 Revue EGM facultative à l'étape 3", self.workflow)
+        principe = [l for l in self.workflow.splitlines()
+                    if l.startswith("9. **Langue.**")][0]
+        self.assertIn("Detailed Implementation Plan", principe)
+        self.assertIn("`paths.templates`/`docs/design.md`", self.workflow)
+        etape3 = [l for l in self.workflow.splitlines() if l.startswith("| 3 | Specs")][0]
+        self.assertIn("revue EGM facultative", etape3)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
