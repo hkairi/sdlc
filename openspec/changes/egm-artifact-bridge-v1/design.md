@@ -197,7 +197,8 @@ et ne change pas le verdict.
 
 Le responsable de `gates.spec_freeze` décide. Un état `incomplet` doit être mentionné ; un Blocker
 sans ligne complète interdit le gel. Avant l’invocation, l’utilisateur autorise explicitement les
-appels de modèle ; `confidentiality: restreint` impose des modèles locaux.
+appels de modèle ; `confidentiality: restreint` n’est pas pris en charge en V1 : l’invocation est
+refusée.
 
 ### Gabarit
 

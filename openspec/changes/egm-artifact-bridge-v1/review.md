@@ -67,6 +67,7 @@ action `modify` sur `.sdlc/manifest.json`.
 | 2026-11-19 | Correction BL-1, BL-2, BL-3 ; décision de traiter le reste en dette. |
 | 2026-11-19 | Revue bornée : BL-1 et BL-2 résolus, BL-3 partiel (corps normatif). |
 | 2026-11-19 | Corps de l'exigence corrigé ; micro-vérification : **prêt pour `spec_freeze`**. |
+| 2026-11-20 | Alignement de la section « Gate » du design sur le refus de `confidentiality: restreint` (correction de cohérence, sans changement de périmètre). |
 
 ## Décision de gate
 

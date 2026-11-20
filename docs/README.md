@@ -12,7 +12,7 @@
 - [`conception/workflow-sequence.md`](conception/workflow-sequence.md) — fonctionnement du SDLC et diagrammes de séquence (Markdown = source).
 - [`suivi-framework.html`](suivi-framework.html) — fichier de suivi de la construction (46 tâches, 11 lots), **généré** : l'état de référence est [`suivi/state.json`](suivi/state.json), mis à jour avec `.agents/skills/suivi-taches/scripts/track.py --state docs/suivi/state.json …`.
 - [`suivi-console.html`](suivi-console.html) — suivi généré par la Console SDLC (rendu, état en base SQLite), **généré**.
-- [`workflow-sdlc.html`](workflow-sdlc.html) / [`workflow-sdlc.png`](workflow-sdlc.png) — schéma du workflow.
+- [`workflow-sdlc.png`](workflow-sdlc.png) — schéma du workflow.
 - [`workflow-sequence.html`](workflow-sequence.html) — diagrammes de séquence du workflow (flux nominal + voies transverses), **généré** depuis `conception/workflow-sequence.md`.
 - [`mockup-suivi-projet.html`](mockup-suivi-projet.html) — maquette validée du tableau de bord projet (données fictives).
 - [`mockup-framework.html`](mockup-framework.html) — maquette complète du tableau de bord : vue d'ensemble, features, gates, revue indépendante, déploiements, **équipe** (répartition déduite de l'historique) et **processus** (git flow détecté), données fictives.

@@ -55,6 +55,12 @@ sequenceDiagram
     O->>O: rédige le change OpenSpec (3)
     O->>R: spec-review (contradiction)
     R-->>O: avis de revue (scénarios manquants, cas limites…)
+    opt Revue EGM facultative
+        O->>H: propose une session EGM séparée (Step, cible design.md)
+        H->>H: autorise les appels de modèle
+        H->>O: rapports dans review/<run>/ + egm-run.md
+        O->>O: état EGM complet, incomplet ou non exécuté
+    end
     O-->>H: gate « spec freeze »
     H-->>O: spec gelée
     O->>O: planification → tasks.md + suivi (4)

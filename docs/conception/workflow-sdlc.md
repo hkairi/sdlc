@@ -2,7 +2,7 @@
 
 > Document de référence du framework. Tout ce qui est construit dans ce dépôt (skills, gabarits, adaptateurs, suivi) doit s'y conformer. En cas de doute, ce document prime ; une ambiguïté se signale dans le rapport de fin de lot, elle ne se tranche pas en silence.
 >
-> Schéma du workflow : [`docs/workflow-sdlc.html`](../workflow-sdlc.html). Maquette du suivi projet : [`docs/mockup-suivi-projet.html`](../mockup-suivi-projet.html).
+> Schéma du workflow : [`docs/workflow-sdlc.png`](../workflow-sdlc.png). Maquette du suivi projet : [`docs/mockup-suivi-projet.html`](../mockup-suivi-projet.html).
 
 ## 1. Objet
 
@@ -40,7 +40,7 @@ templates/
   handoff/                        # contrat de passation orchestrateur ↔ exécutant
 docs/
   conception/                     # spec du framework (ce document) et tâches
-  workflow-sdlc.html|png          # schéma du workflow
+  workflow-sdlc.png               # schéma du workflow
   mockup-suivi-projet.html        # maquette validée du tableau de bord
 ```
 

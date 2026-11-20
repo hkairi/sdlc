@@ -106,5 +106,5 @@ Contrôles uniques : `scripts/ci.sh` (Ruff, mypy, tests Python/Vitest, couvertur
 
 - Spécification : [`docs/conception/workflow-sdlc.md`](docs/conception/workflow-sdlc.md)
 - Découpage en lots : [`docs/conception/tasks.md`](docs/conception/tasks.md)
-- Schéma du workflow : [`docs/workflow-sdlc.html`](docs/workflow-sdlc.html)
+- Schéma du workflow : [`docs/workflow-sdlc.png`](docs/workflow-sdlc.png)
 - Maquette du tableau de bord : [`docs/mockup-suivi-projet.html`](docs/mockup-suivi-projet.html)

@@ -20,7 +20,7 @@
       "sources": {
         "spec": "conception/workflow-sdlc.md",
         "tasks": "conception/tasks.md",
-        "schéma": "workflow-sdlc.html"
+        "schéma": "workflow-sdlc.png"
       },
       "phases": [
         {
@@ -48,7 +48,7 @@
               "label": "design.md si changement transversal, dépendance externe ou modèle de données",
               "status": "done",
               "updated": "2026-10-11",
-              "note": "Schéma <code>docs/workflow-sdlc.html</code> + maquette <code>docs/mockup-suivi-projet.html</code> validée."
+              "note": "Schéma <code>docs/workflow-sdlc.png</code> + maquette <code>docs/mockup-suivi-projet.html</code> validée."
             },
             {
               "id": "validate",
