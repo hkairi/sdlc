@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapport d'analyse du dépôt — AI-DRIVEN-SDLC</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 920px; margin: 2rem auto; padding: 0 1rem; color: #1d2b3a; line-height: 1.6; }
+h1 { font-size: 1.7rem; }
+h2 { font-size: 1.25rem; border-bottom: 1px solid #d7dfe6; padding-bottom: .3rem; margin-top: 2.5rem; }
+h3 { font-size: 1.05rem; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; margin: .6rem 0; }
+th, td { border: 1px solid #dde4ec; padding: .45rem .6rem; text-align: left; vertical-align: top; }
+th { background: #f5f7fa; }
+code { background: #f0f3f7; padding: .1rem .3rem; border-radius: 3px; font-size: .88em; }
+ul { margin: .4rem 0; }
+li { margin: .2rem 0; }
+footer { margin-top: 2.5rem; border-top: 1px solid #dde4ec; padding-top: .8rem; font-size: .8rem; color: #5a6b7d; }
+.good { color: #1c6b3f; }
+.warn { color: #b07d0c; }
+.bad { color: #a4262c; font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+<h1>Rapport d'analyse du dépôt — AI-DRIVEN-SDLC</h1>
+<p><strong>Fichier généré — ne pas modifier.</strong> Source : <code>docs/rapport-analyse-repo.md</code> (Markdown = source, HTML = rendu). Analyse réalisée le 2026‑11‑20.</p>
+</header>
+
+<section id="synthese">
+<h2>1. Synthèse exécutive</h2>
+<p><strong>Verdict global : sain et fonctionnel — tracker vert.</strong> Le dépôt est le framework SDLC augmenté par agents IA (v0.1.0), accompagné d'une application de démonstration (Console SDLC) et d'un plugin OpenCode (<code>ai-sdlc-tracker</code>). Il est en état opérationnel : tous les contrôles CI sont verts (8/8 — <code>reports/summary.json</code> généré le 2026‑11‑20T13:52Z), la synchronisation OpenSpec ↔ suivi est cohérente (63 tâches, exit 0) et la santé du SDLC indique « prêt » (hook git installé).</p>
+<table>
+  <tr><th>Point</th><th>Constat</th></tr>
+  <tr><td>Framework complet</td><td>13 étapes du SDLC, 18 skills, 8 profils de déploiement, 5 outils de CI, 3 adaptateurs (Claude/Codex/OpenCode), 14 gabarits documentaires, installateur <code>bin/sdlc-install</code> (idempotent, <code>--dry-run</code>, <code>--upgrade</code>, <code>--uninstall</code>).</td></tr>
+  <tr><td>Avancement</td><td>46 tâches framework (lots L1–L11) + 17 tâches des 2 changes EGM (<code>egm-artifact-bridge-v1</code> 15, <code>egm-pilot-test</code> 2) — toutes <code>done</code> dans <code>state.json</code>.</td></tr>
+  <tr><td>Santé CI</td><td>8/8 verts — lint, typecheck, tests, couverture, sast, deps, secrets, build.</td></tr>
+  <tr><td>Qualité</td><td>Couverture globale 87 % (9 011 stmts / 1 201 miss) ; bandit 0 HIGH, 5 MEDIUM, 20 LOW ; gitleaks clean ; build OK.</td></tr>
+  <tr><td>Dépendances</td><td><code>opentelemetry-api</code> 1.45.2 (CVE‑2026‑126360 corrigée).</td></tr>
+  <tr><td>Journal / métriques</td><td><code>runs.jsonl</code>, <code>deploys.jsonl</code>, <code>history.jsonl</code> vides → « non mesuré », conforme au cadre.</td></tr>
+  <tr><td>Travaux en cours</td><td>2 changes OpenSpec ouverts (<code>egm-artifact-bridge-v1</code> — spec gelée le 2026‑11‑19 ; <code>egm-pilot-test</code> — change de test, pilote EGM complet).</td></tr>
+</table>
+</section>
+
+<section id="structure">
+<h2>2. Structure du dépôt</h2>
+<pre>.
+├── AGENTS.md, CLAUDE.md, README.md, sdlc.config.yaml, sdlc.config.example.yaml, VERSION (0.1.0)
+├── .sdlc/                 # espace de noms du framework (manifest.json, templates/, workflow-sdlc.md)
+├── .agents/skills/&lt;skill&gt;/ # SOURCE UNIQUE des 18 skills
+├── .claude/skills -> ../.agents/skills
+├── .opencode/, .github/    # adaptateurs / workflows CI
+├── apps/console/           # Console SDLC (FastAPI + React/Vitest, migrations Alembic)
+├── bin/                    # sdlc-install, sdlc_install_lib.py, plugin-sync-check
+├── data/                   # données locales (sqlite)
+├── docs/                   # documentation
+├── openspec/               # changes (ouverts + archivés) + specs + learnings
+├── reports/                # sorties de ci.sh (non versionné)
+├── scripts/                # ci.sh, check_*.py, generate_recette.py, handoff_check.py, ...
+├── templates/              # docs/, ci/, deploy/, adapters/, handoff/, scripts/
+└── tests/                  # e2e/, install/</pre>
+<h3>2.1 Arborescence documentaire (<code>docs/</code>)</h3>
+<table>
+  <tr><th>Dossier</th><th>Contenu</th></tr>
+  <tr><td><code>00-cadrage/</code></td><td><code>brief.md</code>, <code>exigences-nf.md</code>, cahier des charges web + revues</td></tr>
+  <tr><td><code>architecture/</code></td><td><code>architecture.md</code>, <code>menaces.md</code>, <code>adr/</code></td></tr>
+  <tr><td><code>conception/</code></td><td><code>workflow-sdlc.md</code> (spec de référence), <code>tasks.md</code>, <code>workflow-sequence.md</code></td></tr>
+  <tr><td><code>ops/</code></td><td><code>runbook.md</code> (8 fiches)</td></tr>
+  <tr><td><code>recette/</code></td><td><code>console-sdlc.md</code>, <code>accessibilite.md</code></td></tr>
+  <tr><td><code>incidents/</code>, <code>retro/</code>, <code>client/</code></td><td>vides à l'exception de <code>2026-10-27.md</code> (retro, client)</td></tr>
+  <tr><td><code>journal/</code></td><td><code>runs.jsonl</code>, <code>deploys.jsonl</code> (0 octet), <code>reports/</code></td></tr>
+  <tr><td><code>metrics/</code></td><td><code>indicateurs.md</code>, <code>history.jsonl</code> (0 octet)</td></tr>
+  <tr><td><code>suivi/</code></td><td><code>state.json</code> (état de référence), <code>console.json</code>, <code>traceability.yaml</code></td></tr>
+  <tr><td>(racine)</td><td><code>features.md</code>, <code>mockup-*.html</code>, <code>rapport-*.html/.md</code>, <code>suivi-*.html</code>, <code>workflow-sdlc.png</code></td></tr>
+</table>
+</section>
+
+<section id="composants">
+<h2>3. Composants</h2>
+<h3>3.1 Framework (cœur)</h3>
+<ul>
+  <li><strong>Spécification de référence</strong> : <code>.sdlc/workflow-sdlc.md</code> (314 lignes, 13 sections, v0.1.0).</li>
+  <li><strong>Configuration</strong> : <code>sdlc.config.yaml</code> (v1, workflow 0.1.0) — projet <code>AI-DRIVEN-SDLC</code>, <code>kind: existing</code>, stack <code>[python, fastapi, react, typescript, sqlite]</code>, orchestrateur <code>opencode</code>, exécutants <code>[opencode]</code>, <code>confidentiality: client</code>, <code>providers_allowed: [opencode-go]</code>, CI <code>github-actions</code> (<code>integrate</code>), couverture ≥ 80 %.</li>
+  <li><strong>Rôles &amp; modes</strong> : agents <code>implementer</code> / <code>reviewer</code> / <code>doc-writer</code> / <code>spec-challenger</code> par outil (Claude/Codex/OpenCode), contraints par listes d'outils (pas par les skills).</li>
+  <li><strong>Installateur</strong> : <code>bin/sdlc-install</code> (Python 3.9+, standard library) — espace <code>.sdlc/</code>, manifeste sha256, <code>--dry-run</code>, idempotence, <code>--upgrade</code>, <code>--uninstall</code>, fusion non destructive (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.gitignore</code>), détection de conflits de skills.</li>
+</ul>
+<h3>3.2 Skills (18)</h3>
+<p><code>.agents/skills/&lt;nom&gt;/SKILL.md</code> : <code>adr</code>, <code>cadrage</code>, <code>change-request</code>, <code>changelog</code>, <code>ci-setup</code>, <code>client-report</code>, <code>deploy-procedure</code>, <code>etat-des-lieux</code>, <code>hotfix</code>, <code>metrics</code>, <code>recette</code>, <code>retro</code>, <code>runbook</code>, <code>sdlc-init</code>, <code>spec-review</code>, <code>suivi-projet</code>, <code>suivi-taches</code>, <code>tdd</code>.</p>
+<h3>3.3 Gabarits et CI</h3>
+<ul>
+  <li><code>templates/docs/</code> — 14 gabarits documentaires (brief, ADR, runbook, recette, change-request, incident, retro, client-report, release-notes, menaces, etc.).</li>
+  <li><code>templates/ci/</code> — 5 outils (<code>github-actions</code>, <code>gitlab-ci</code>, <code>forgejo-actions</code>, <code>jenkins</code>, <code>none</code>).</li>
+  <li><code>templates/deploy/</code> — 8 profils (<code>vps-compose</code>, <code>kubernetes</code>, <code>paas</code>, <code>static</code>, <code>serverless</code>, <code>mobile</code>, <code>package</code>, <code>on-prem</code>).</li>
+  <li><code>templates/adapters/</code> — 3 adaptateurs (Claude/OpenCode/Codex) + plugin OpenCode (<code>ai-sdlc-tracker</code>).</li>
+  <li><code>templates/handoff/</code> — contrat de passation (input.md, report.schema.json).</li>
+  <li><code>scripts/ci.sh</code> — seul définition des contrôles ; contrat de sortie dans <code>reports/</code>.</li>
+</ul>
+<h3>3.4 Console SDLC (application de démonstration dogfooding)</h3>
+<p><code>apps/console/</code> — FastAPI + React/Vitest, migrations Alembic (0013 → 0020), schéma Pydantic, services (gates, qualité, sécurité, équipe, processus, revue, suivi, traceability, etc.). <code>docs/00-cadrage/brief.md</code> — « Console SDLC » : application web locale qui rassemble les sources (<code>state.json</code>, <code>openspec/</code>, <code>reports/</code>, <code>journal/</code>, ADR, runbook) et calcule les gates.</p>
+<h3>3.5 Plugin OpenCode <code>ai-sdlc-tracker</code></h3>
+<p>7 outils (lecture <code>state.json</code>, règle « relecteur ≠ auteur »), version 0.2.1, copie distribuée dans <code>templates/adapters/opencode/plugins/ai-sdlc-tracker/</code> (25 fichiers). <code>bin/plugin-sync-check</code> (24 fichiers) — contrôle de dérive gabarit → installation.</p>
+</section>
+
+<section id="avancement">
+<h2>4. État d'avancement</h2>
+<h3>4.1 Chantier framework (<code>docs/suivi/state.json</code>)</h3>
+<ul>
+  <li>Feature <code>framework</code> — 46 tâches, 11 lots (L1–L11), toutes <code>done</code> ; phases cadrage, plan, impl, validation, déploiement, clôture à <code>done</code>.</li>
+  <li>Validation : 162 tests OK sur 7 suites (audit 2026‑10‑27), critères des 37 tâches vérifiés, revue croisée par lot (3 lots renvoyés en correction).</li>
+  <li>Publication : commit et push par l'utilisateur le 2026‑10‑27 ; pilote validé (28 install + 26 e2e + 87 skills + 81 plugin verts).</li>
+</ul>
+<h3>4.2 Changes OpenSpec</h3>
+<table>
+  <tr><th>Change</th><th>Statut</th><th>Remarque</th></tr>
+  <tr><td><code>egm-artifact-bridge-v1</code></td><td>ouvert (spec gelée 2026‑11‑19 par <code>hkairi</code>)</td><td>15 tâches <code>done</code> ; verdict « prêt pour spec_freeze » ; 11 majeurs + 18 mineurs de dette acceptée</td></tr>
+  <tr><td><code>egm-pilot-test</code></td><td>ouvert (change de test)</td><td>2 tâches <code>done</code> ; état EGM <code>complet</code> (run <code>r1</code>, 4 rapports, 7 relecteurs)</td></tr>
+  <tr><td><code>2026-10-26-ai-sdlc-tracker-state-json</code></td><td>archivé</td><td>—</td></tr>
+  <tr><td><code>2026-10-26-check-sync-state-json</code></td><td>archivé</td><td>—</td></tr>
+  <tr><td><code>2026-10-27-console-sdlc</code></td><td>archivé</td><td>« Complete »</td></tr>
+  <tr><td><code>2026-10-27-tracker-ui-reports</code></td><td>archivé</td><td>—</td></tr>
+</table>
+<ul>
+  <li>Specs OpenSpec : 9 (<code>agent-handoff</code>, <code>console-core</code>, <code>console-ops</code>, <code>console-quality</code>, <code>console-review</code>, <code>console-team-process</code>, <code>sdlc-learnings</code>, <code>sdlc-tracking</code>, <code>sdlc-verification-environment</code>).</li>
+  <li>Learnings : 6 (L‑0001 … L‑0006) + README.</li>
+</ul>
+<h3>4.3 Corrections appliquées (suite du rapport d'analyse SDLC)</h3>
+<table>
+  <tr><th>Correction</th><th>État</th><th>Résultat</th></tr>
+  <tr><td>A — désynchronisation <code>state.json</code> ↔ tasks.md (2 changes)</td><td><span class="good">✅</span></td><td>Features ajoutées ; <code>check_sync --all</code> → exit 0 (63 tâches)</td></tr>
+  <tr><td>B — échec traceability/tests (console-sdlc tasks.md manquant)</td><td><span class="good">✅</span></td><td>Chemins de <code>test_traceability.py</code> → archive <code>2026-10-27-console-sdlc</code> ; <code>Ran 5 tests — OK</code></td></tr>
+  <tr><td>C — CVE opentelemetry-api (1.45.1 → 1.45.2)</td><td><span class="good">✅</span></td><td><code>deps pass</code></td></tr>
+  <tr><td>D — hook git (<code>git config core.hooksPath .gghooks</code>)</td><td><span class="good">✅ (humain)</span></td><td>doctor : « prêt »</td></tr>
+  <tr><td>E — contradiction <code>egm-artifact-bridge-v1/tasks.md</code> (2.4/2.5)</td><td><span class="good">✅ (humain)</span></td><td>tranché ; <code>check_sync --all</code> toujours OK</td></tr>
+  <tr><td>Restyle des trackers vers <code>mockup-framework.html</code></td><td><span class="good">✅</span></td><td>gabarits + <code>docs/suivi-console.html</code> + <code>docs/suivi-framework.html</code> régénérés</td></tr>
+</table>
+</section>
+
+<section id="sante">
+<h2>5. Santé du dépôt</h2>
+<h3>5.1 Contrôles</h3>
+<ul>
+  <li><code>tools.sdlc.doctor()</code> : <strong class="good">prêt</strong> (v0.2.1, config active, 2 changes ouverts, baseline absente, hook git <code>.gghooks</code>).</li>
+  <li><code>tools.sdlc.check({all: true})</code> : <strong class="good">OK</strong> — sync OK, 63 tâches.</li>
+  <li><code>scripts/check_sync.py --all</code> : exit 0.</li>
+</ul>
+<h3>5.2 CI (<code>reports/summary.json</code> — généré 2026‑11‑20T13:52Z)</h3>
+<table>
+  <tr><th>Contrôle</th><th>Résultat</th></tr>
+  <tr><td>lint</td><td class="good">pass</td></tr>
+  <tr><td>typecheck</td><td class="good">pass</td></tr>
+  <tr><td>tests</td><td class="good">pass</td></tr>
+  <tr><td>coverage</td><td class="good">pass</td></tr>
+  <tr><td>sast</td><td class="good">pass</td></tr>
+  <tr><td>deps</td><td class="good">pass</td></tr>
+  <tr><td>secrets</td><td class="good">pass</td></tr>
+  <tr><td>build</td><td class="good">pass</td></tr>
+</table>
+<ul>
+  <li><code>failed: []</code>, <code>passed: true</code>, <code>CI_EXIT=0</code> — « tous les contrôles sont verts ».</li>
+  <li>Couverture : 87 % (9 011 stmts / 1 201 miss) — <code>reports/coverage/report.txt</code> (TOTAL).</li>
+  <li>SAST : bandit 0 HIGH, 5 MEDIUM, 20 LOW (<code>reports/security/bandit.json</code>).</li>
+  <li>Secrets : gitleaks clean (<code>reports/security/gitleaks.json</code>).</li>
+  <li>Dépendances : <code>opentelemetry-api</code> 1.45.2 (CVE‑2026‑126360 corrigée).</li>
+</ul>
+<h3>5.3 Tests</h3>
+<ul>
+  <li>suivi-taches : 35 tests OK (<code>Ran 35 tests — OK</code>).</li>
+  <li>e2e (racine) : 34 tests OK (<code>Ran 34 tests — OK</code>).</li>
+  <li>suivi-projet : 33 tests OK (<code>Ran 33 tests — OK</code>).</li>
+  <li>Plugin OpenCode <code>ai-sdlc-tracker</code> : 81 tests + typecheck (<code>tsc --noEmit</code>) OK (audit 2026‑10‑27).</li>
+</ul>
+<h3>5.4 Journal / métriques</h3>
+<ul>
+  <li><code>docs/journal/runs.jsonl</code>, <code>deploys.jsonl</code>, <code>docs/metrics/history.jsonl</code> : 0 octet → « non mesuré », conforme au cadre (le framework ne « tourne » pas encore via la Console sur lui-même).</li>
+  <li><code>docs/metrics/indicateurs.md</code> : indicateurs d'avancement/qualité mesurés ; coûts/délais non mesurés.</li>
+</ul>
+</section>
+
+<section id="activite">
+<h2>6. Activité récente (git)</h2>
+<ul>
+  <li>13 commits au total ; les 2 derniers (2026‑11‑20) portent sur l'EGM (« Adding support to EGM », « aligner la documentation sur le pont d'artefacts »), puis 2026‑10‑27 (« Better filtering of phases », « Add template + reporting », « Hardening the workflow CI », « Hardening the workflow »).</li>
+  <li>État du working tree (lecture seule) :
+    <ul>
+      <li><code>M .agents/skills/suivi-taches/assets/template.html</code></li>
+      <li><code>M .agents/skills/suivi-taches/assets/template-multi.html</code></li>
+      <li><code>M apps/console/tests/test_traceability.py</code></li>
+      <li><code>M docs/suivi-console.html</code></li>
+      <li><code>M docs/suivi-framework.html</code></li>
+      <li><code>M docs/suivi/state.json</code></li>
+      <li><code>?? docs/rapport-sdlc-analyse.html</code> (nouveau — à committer par l'humain)</li>
+    </ul>
+  </li>
+</ul>
+</section>
+
+<section id="points">
+<h2>7. Points d'attention / recommandations</h2>
+<ol>
+  <li><strong>Commits</strong> : les modifications ci-dessus sont non committées — gestion par l'humain (<code>AGENTS.md</code> : Git réservé à l'humain).</li>
+  <li><strong>Dossier hook git</strong> : <code>ls -d .githooks</code> renvoie « No such file or directory » — doctor signale « prêt » (config <code>core.hooksPath = .gghooks</code>) — si le hook doit être effectivement actif, création du dossier par l'humain.</li>
+  <li><strong>Archivage des changes EGM</strong> : <code>egm-artifact-bridge-v1</code> et <code>egm-pilot-test</code> sont ouverts ; archiver (<code>openspec archive</code>) en fin de chantier (conforme audit §4.6 pour <code>console-sdlc</code>).</li>
+  <li><strong>Version</strong> : framework 0.1.0 (<code>VERSION</code>), plugin 0.2.1 — les 2 changes EGM (gelés le 2026‑11‑19) pourront être archivés une fois les tâches 2.4/2.5 de <code>egm-artifact-bridge-v1</code> réellement exécutées (le tasks.md dit « restent à exécuter » alors qu'elles sont cochées — contradiction tranchée par l'humain).</li>
+  <li><strong>Journal / métriques</strong> : restent vides (« non mesuré ») — attendu tant qu'aucun run réel n'est journalisé ; à ne pas remplir artificiellement.</li>
+  <li><strong>Rapport d'analyse</strong> : <code>docs/rapport-sdlc-analyse.html</code> (généré le 2026‑11‑20) — état final A‑E, à mettre à jour si de nouvelles évolutions sont apportées.</li>
+</ol>
+</section>
+
+<section id="annexes">
+<h2>8. Annexes — sources lues</h2>
+<table>
+  <tr><th>Source</th><th>Contenu repris</th></tr>
+  <tr><td><code>sdlc.config.yaml</code></td><td>Projet, agents, CI, qualité, chemins</td></tr>
+  <tr><td><code>VERSION</code> (racine), <code>.sdlc/VERSION</code></td><td>0.1.0 (racine) ; plugin 0.2.1 (doctor)</td></tr>
+  <tr><td><code>docs/features.md</code></td><td>18 skills, 13 étapes, 3 outils d'agents</td></tr>
+  <tr><td><code>docs/architecture/architecture.md</code>, <code>menaces.md</code>, <code>adr/</code></td><td>Structure, flux, menaces STRIDE</td></tr>
+  <tr><td><code>docs/00-cadrage/brief.md</code></td><td>Console SDLC — problème, objectifs</td></tr>
+  <tr><td><code>docs/suivi/state.json</code></td><td>3 features, 63 tâches, lots L1–L11</td></tr>
+  <tr><td><code>openspec/changes/*</code>, <code>openspec/specs/*</code>, <code>openspec/learnings/*</code></td><td>2 changes ouverts, 4 archivés, 9 specs, 6 learnings</td></tr>
+  <tr><td><code>reports/summary.json</code> (2026‑11‑20T13:52Z)</td><td>8/8 pass</td></tr>
+  <tr><td><code>reports/coverage/report.txt</code>, <code>reports/junit/unittest.xml</code>, <code>reports/security/pip-audit.json</code>, <code>bandit.json</code>, <code>gitleaks.json</code></td><td>Couverture 87 %, CVE corrigée, SAST, secrets</td></tr>
+  <tr><td><code>docs/journal/runs.jsonl</code>, <code>deploys.jsonl</code>, <code>docs/metrics/history.jsonl</code></td><td>0 octet</td></tr>
+  <tr><td><code>docs/ops/runbook.md</code>, <code>docs/recette/*</code>, <code>docs/metrics/indicateurs.md</code></td><td>Runbook (8 fiches), recette, indicateurs</td></tr>
+  <tr><td><code>git log --oneline -15</code>, <code>git status --short</code></td><td>Activité, working tree</td></tr>
+  <tr><td><code>tools.sdlc.doctor()</code>, <code>tools.sdlc.check(all:true)</code>, <code>scripts/check_sync.py --all</code></td><td>Santé, synchronisation</td></tr>
+</table>
+</section>
+
+<footer>
+Fichier généré — ne pas modifier. Source Markdown : <code>docs/rapport-analyse-repo.md</code>. Conforme au principe « Markdown = source, HTML = rendu ».
+</footer>
+
+</body>
+</html>

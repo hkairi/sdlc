@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Suivi — Console SDLC</title>
+<title>Suivi d&#x27;avancement — Refonte de l&#x27;UI du tracker, menu Rapport et baseline rebranchée · AI-DRIVEN-SDLC</title>
 <!-- Fichier généré par la skill suivi-taches, ne pas modifier.
      L'état de référence vit dans state.json ; ce fichier HTML en embarque une copie
      en lecture seule (bloc state-data) et n'est jamais édité à la main. -->
@@ -15,8 +15,8 @@
     --brand:#0f4c81; --brand2:#1379b0; --brandbg:#e8f1fb; --brandline:#c7dcf3;
     --done:#1f9d55; --donebg:#e6f6ec; --doing:#2b6cb0; --doingbg:#e6effa;
     --warn:#b7791f; --warnbg:#fdf3e0; --bad:#c0392b; --badbg:#fdecea;
-    --review:#6b4fbb; --reviewbg:#f0ecfb; --todo:#5c6b7a; --turn:#eef2f8;
-    --nav:#0f4c81; --nav2:#0a2c4d;
+    --review:#6b4fbb; --reviewbg:#f0ecfb; --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#7a5cc4; --s5:#94a3b3;
+    --nav:#0f4c81; --nav2:#0a2c4d; --grid:#e9edf3; --todo:#5c6b7a; --turn:#eef2f8;
     --shadow:0 1px 3px rgba(16,24,40,.08),0 8px 24px rgba(16,24,40,.05);
     --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
   }
@@ -27,8 +27,9 @@
       --brand:#3b82c4; --brand2:#4b9ad6; --brandbg:#1d2a38; --brandline:#2f4a63;
       --done:#3cc479; --donebg:#16281e; --doing:#5b9be0; --doingbg:#182636;
       --warn:#e0b25c; --warnbg:#2b2414; --bad:#e66767; --badbg:#2e1b19;
-      --review:#a48be8; --reviewbg:#241d3a; --todo:#a3adb8; --turn:#24282e;
-      --nav:#12293f; --nav2:#0d1a26;
+      --review:#a48be8; --reviewbg:#241d3a;
+      --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#9a7ce0; --s5:#6b7684;
+      --nav:#12293f; --nav2:#0d1a26; --grid:#2a2f36; --todo:#a3adb8; --turn:#24282e;
       --shadow:0 1px 3px rgba(0,0,0,.4);
     }
   }
@@ -38,8 +39,9 @@
     --brand:#3b82c4; --brand2:#4b9ad6; --brandbg:#1d2a38; --brandline:#2f4a63;
     --done:#3cc479; --donebg:#16281e; --doing:#5b9be0; --doingbg:#182636;
     --warn:#e0b25c; --warnbg:#2b2414; --bad:#e66767; --badbg:#2e1b19;
-    --review:#a48be8; --reviewbg:#241d3a; --todo:#a3adb8; --turn:#24282e;
-    --nav:#12293f; --nav2:#0d1a26;
+    --review:#a48be8; --reviewbg:#241d3a;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#9a7ce0; --s5:#6b7684;
+    --nav:#12293f; --nav2:#0d1a26; --grid:#2a2f36; --todo:#a3adb8; --turn:#24282e;
     --shadow:0 1px 3px rgba(0,0,0,.4);
   }
 
@@ -129,6 +131,18 @@
   .kpi.active{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand) inset,var(--shadow)}
   .kpi .l{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800}
   .kpi .v{font-size:25px;font-weight:800;line-height:1.15;margin:5px 0 1px;font-variant-numeric:tabular-nums}
+  .kpi .d.up{color:var(--done);font-weight:700}
+  .kpi .d.down{color:var(--bad);font-weight:700}
+
+  /* ================= Tableaux ================= */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  table{width:100%;border-collapse:collapse;font-size:12.3px}
+  thead th{background:var(--soft);text-align:left;font-size:10.5px;text-transform:uppercase;
+    letter-spacing:.06em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  tbody td{padding:8px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:var(--soft)}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
   /* ================= Badges, boutons, notes ================= */
   .badge{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;
@@ -370,7 +384,7 @@
   }
 </style>
 </head>
-<body data-file-updated="2026-10-27">
+<body data-file-updated="2026-11-20">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
@@ -386,9 +400,9 @@
 <div class="app">
   <aside class="side">
     <div class="brand">
-      <div class="mark">C</div>
+      <div class="mark">A</div>
       <div>
-        <div class="nm">Console SDLC</div>
+        <div class="nm">AI-DRIVEN-SDLC</div>
         <div class="pl">Framework SDLC</div>
       </div>
     </div>
@@ -396,8 +410,8 @@
     <div class="org">
       <div class="mk">#</div>
       <div>
-        <span class="t1">console-sdlc</span>
-        <span class="t2">Chantier · 2026-10-27</span>
+        <span class="t1">3 chantiers</span>
+        <span class="t2">Chantier · 2026-11-20</span>
       </div>
     </div>
 
@@ -420,7 +434,7 @@
 
   <div class="shell">
     <header class="topbar">
-      <div class="crumbs"><span>Console SDLC</span><span>/</span><b>console-sdlc</b></div>
+      <div class="crumbs"><span>AI-DRIVEN-SDLC</span><span>/</span><b>3 chantiers</b></div>
       <div class="top-actions">
         <button class="btn small" id="print">Imprimer / PDF</button>
         <button class="iconbtn" id="theme" aria-pressed="false" aria-label="Basculer le thème clair/sombre">
@@ -432,9 +446,9 @@
     <main id="main" class="main" tabindex="-1">
       <div class="phead">
         <div>
-          <p class="eyebrow">Console SDLC · Change OpenSpec · Suivi</p>
-          <h1>Console SDLC — fichier de suivi</h1>
-          <p class="sub">Change &lt;code&gt;console-sdlc&lt;/code&gt; · 8 lots · 70 tâches · Dernière mise à jour : <span id="fileUpdated">2026-10-27</span></p>
+          <p class="eyebrow">AI-DRIVEN-SDLC · Suivi d&#x27;avancement</p>
+          <h1>Construction du framework — fichier de suivi</h1>
+          <p class="sub">Spec docs/conception/workflow-sdlc.md · 46 tâches · 11 lots · Dernière mise à jour : <span id="fileUpdated">2026-11-20</span></p>
         </div>
         <div class="phead-actions">
           
@@ -482,32 +496,31 @@
   </div>
 </div>
 
-<footer><b>Fichier généré par la skill suivi-taches, ne pas modifier — l'état de référence vit dans docs/suivi-console.html (état embarqué).</b> · brouillon local et préférences mémorisés (clé <code>suivi-console-v1</code>).</footer>
+<footer><b>Fichier généré par la skill suivi-taches, ne pas modifier — l'état de référence vit dans docs/suivi/state.json.</b> · brouillon local et préférences mémorisés (clé <code>suivi-console-v1</code>).</footer>
 
 <script type="application/json" id="state-data">{
   "schema": 1,
   "meta": {
-    "title": "Suivi — Console SDLC",
-    "h1": "Console SDLC — fichier de suivi",
-    "eyebrow": "Console SDLC · Change OpenSpec · Suivi",
-    "subtitle": "Change <code>console-sdlc<\/code> · 8 lots · 70 tâches",
+    "title": "Suivi d'avancement — Refonte de l'UI du tracker, menu Rapport et baseline rebranchée · AI-DRIVEN-SDLC",
+    "h1": "Construction du framework — fichier de suivi",
+    "eyebrow": "AI-DRIVEN-SDLC · Suivi d'avancement",
+    "subtitle": "Spec docs/conception/workflow-sdlc.md · 46 tâches · 11 lots",
     "storage_key": null,
     "lang": "fr"
   },
-  "file_updated": "2026-10-27",
+  "file_updated": "2026-11-20",
   "features": [
     {
-      "id": "console-sdlc",
-      "name": "Console sdlc",
+      "id": "framework",
+      "name": "Framework",
       "color": "#5c6b7a",
-      "change": "console-sdlc",
-      "objective": "Construire la Console SDLC locale : tableau de bord, gates, revue indépendante, équipe, processus, agents.",
-      "tasks_file": "openspec/changes/console-sdlc/tasks.md",
+      "change": "conception",
+      "objective": "Construire le framework SDLC augmenté par agents : socle, gabarits, CI et déploiement, adaptateurs Claude/Codex/OpenCode, skills et tableau de bord `suivi-projet`. Exécutant : OpenCode (`opencode-go/deepseek-v4.1-flash`) ; orchestrateur et relecteur : Claude Code.",
+      "tasks_file": "docs/conception/tasks.md",
       "sources": {
-        "proposal": "openspec/changes/console-sdlc/proposal.md",
-        "design": "openspec/changes/console-sdlc/design.md",
-        "tasks": "openspec/changes/console-sdlc/tasks.md",
-        "review": "openspec/changes/console-sdlc/review.md"
+        "spec": "conception/workflow-sdlc.md",
+        "tasks": "conception/tasks.md",
+        "schéma": "workflow-sdlc.png"
       },
       "phases": [
         {
@@ -520,43 +533,43 @@
               "id": "proposal",
               "label": "Proposition rédigée (proposal.md : Why / What / Impact)",
               "status": "done",
-              "updated": "2026-10-20",
-              "note": "proposal.md : Why / What Changes / Capabilities / Impact."
+              "updated": "2026-10-11",
+              "note": "Spec de référence <code>docs/conception/workflow-sdlc.md<\/code> (§ 1 à 13) : objet, principes, workflow, skills, installation."
             },
             {
               "id": "deltas",
               "label": "Deltas de specs (## ADDED|MODIFIED|REMOVED, ≥1 scénario)",
               "status": "done",
-              "updated": "2026-10-20",
-              "note": "5 deltas, 58 exigences, 107 scénarios."
+              "updated": "2026-10-11",
+              "note": "Non applicable : chantier hors change OpenSpec ; la spec de référence en tient lieu."
             },
             {
               "id": "design",
               "label": "design.md si changement transversal, dépendance externe ou modèle de données",
               "status": "done",
-              "updated": "2026-10-20",
-              "note": "design.md : architecture, multi-dépôts, gates, revue, agents, audit."
+              "updated": "2026-10-11",
+              "note": "Schéma <code>docs/workflow-sdlc.png<\/code> + maquette <code>docs/mockup-suivi-projet.html<\/code> validée."
             },
             {
               "id": "validate",
               "label": "openspec validate <id> --strict sans erreur",
               "status": "done",
-              "updated": "2026-10-20",
-              "note": "openspec validate console-sdlc --strict : valide."
+              "updated": "2026-10-11",
+              "note": "Non applicable (pas de change OpenSpec)."
             },
             {
               "id": "decisions",
               "label": "Décisions tranchées consignées",
               "status": "done",
-              "updated": "2026-10-20",
-              "note": "ADR-001 à ADR-006 acceptés."
+              "updated": "2026-10-11",
+              "note": "Décisions consignées dans la spec : rôles, git réservé à l'humain, Markdown source / HTML rendu, modes par agents, <code>.sdlc/<\/code>, copie du dépôt de suivi-taches."
             },
             {
               "id": "approval",
               "label": "Proposition approuvée avant implémentation",
               "status": "done",
-              "updated": "2026-10-20",
-              "note": "spec_freeze approuvé par l'utilisateur le 2026-10-20."
+              "updated": "2026-10-11",
+              "note": "Workflow, outils et découpage validés par l'utilisateur le 2026-10-11 avant délégation."
             }
           ],
           "status": "done"
@@ -571,22 +584,22 @@
               "id": "tasks",
               "label": "tasks.md découpé en lots et tâches",
               "status": "done",
-              "updated": "2026-10-20",
-              "note": "70 tâches, 8 lots, dépendances et critères par lot."
+              "updated": "2026-10-11",
+              "note": "<code>docs/conception/tasks.md<\/code> : 9 lots, 37 tâches."
             },
             {
               "id": "deps",
               "label": "Dépendances externes identifiées",
               "status": "done",
-              "updated": "2026-10-20",
-              "note": "Dépendances par tâche [x.y]."
+              "updated": "2026-10-11",
+              "note": "OpenCode Go (<code>deepseek-v4.1-flash<\/code>, Zen sans crédit), CLI OpenSpec, Chrome headless pour les contrôles visuels."
             },
             {
               "id": "tracking",
               "label": "Fichier de suivi généré",
               "status": "done",
-              "updated": "2026-10-20",
-              "note": "docs/suivi-console.html généré depuis tasks.md."
+              "updated": "2026-10-11",
+              "note": "Suivi généré puis migré vers <code>docs/suivi/state.json<\/code> (copie du dépôt de la skill)."
             }
           ],
           "status": "done"
@@ -609,43 +622,43 @@
               "id": "tests",
               "label": "Tests relancés (suites concernées, 0 échec)",
               "status": "done",
-              "updated": "2026-10-27",
-              "note": "Change console-sdlc clôturé et archivé le 2026-10-27."
+              "updated": "2026-10-11",
+              "note": "162 tests relancés par Claude Code sur 7 suites, 0 échec, 0 ignoré (dont 26 de bout en bout)."
             },
             {
               "id": "lint",
               "label": "Linter / formateur : 0 offense",
               "status": "done",
-              "updated": "2026-10-27",
-              "note": "Change console-sdlc clôturé et archivé le 2026-10-27."
+              "updated": "2026-10-11",
+              "note": "ruff 0.6.9 (règles par défaut, <code>ruff.toml<\/code> ajouté) sur 25 scripts : 4 anomalies corrigées par Claude Code (variable morte dans collect.py, 2 noms ambigus et 1 variable inutilisée dans les tests) ; 0 restante ; suites suivi-projet et suivi-taches relancées : OK. shellcheck absent : ci.sh et detect.sh contrôlés par <code>bash -n<\/code> seulement."
             },
             {
               "id": "typecheck",
               "label": "Compilation / typecheck OK sur les surfaces touchées",
               "status": "done",
-              "updated": "2026-10-27",
-              "note": "Change console-sdlc clôturé et archivé le 2026-10-27."
+              "updated": "2026-10-11",
+              "note": "<code>node --check<\/code> sur le JavaScript des HTML générés, <code>py_compile<\/code> des scripts, JSON et TOML validés."
             },
             {
               "id": "acceptance",
               "label": "Critères d'acceptation vérifiés",
               "status": "done",
-              "updated": "2026-10-27",
-              "note": "Change console-sdlc clôturé et archivé le 2026-10-27."
+              "updated": "2026-10-11",
+              "note": "Critères des 37 tâches vérifiés par Claude Code."
             },
             {
               "id": "review",
               "label": "Revue de code / relecture",
               "status": "done",
-              "updated": "2026-10-27",
-              "note": "Change console-sdlc clôturé et archivé le 2026-10-27."
+              "updated": "2026-10-11",
+              "note": "Chaque lot relu par Claude Code (relecteur ≠ exécutant OpenCode) ; 3 lots renvoyés en correction (7, 8, test de suivi)."
             },
             {
               "id": "specs",
               "label": "Comportement conforme aux deltas de specs",
               "status": "done",
-              "updated": "2026-10-27",
-              "note": "Change console-sdlc clôturé et archivé le 2026-10-27."
+              "updated": "2026-10-11",
+              "note": "Conforme à la spec, y compris les 2 écarts du § 13 corrigés au lot 10."
             }
           ],
           "status": "done"
@@ -660,36 +673,36 @@
               "id": "migrations",
               "label": "Migrations réversibles, up/down testés",
               "status": "done",
-              "updated": "2026-10-27",
-              "note": "Change console-sdlc clôturé et archivé le 2026-10-27."
+              "updated": "2026-10-11",
+              "note": "Non applicable (pas de base de données)."
             },
             {
               "id": "env",
               "label": "Variables d'environnement et secrets à jour",
               "status": "done",
-              "updated": "2026-10-27",
-              "note": "Change console-sdlc clôturé et archivé le 2026-10-27."
+              "updated": "2026-10-11",
+              "note": "Non applicable (aucune variable ni secret requis)."
             },
             {
               "id": "runbook",
               "label": "Étapes de déploiement / runbook à jour",
               "status": "done",
-              "updated": "2026-10-27",
-              "note": "Change console-sdlc clôturé et archivé le 2026-10-27."
+              "updated": "2026-10-11",
+              "note": "Procédure d'installation dans le README : <code>bin/sdlc-install<\/code> (--dry-run, --upgrade, --uninstall)."
             },
             {
               "id": "prod",
               "label": "Déployé en production",
               "status": "done",
               "updated": "2026-10-27",
-              "note": "Change console-sdlc clôturé et archivé le 2026-10-27."
+              "note": "Publication : commit et push par l'utilisateur (2026-10-27)."
             },
             {
               "id": "smoke",
               "label": "Smoke test post-déploiement",
               "status": "done",
               "updated": "2026-10-27",
-              "note": "Change console-sdlc clôturé et archivé le 2026-10-27."
+              "note": "Pilote validé : 28 install + 26 e2e + 87 skills + 81 plugin verts."
             }
           ],
           "status": "done"
@@ -705,42 +718,56 @@
               "label": "Change archivé (openspec archive)",
               "status": "done",
               "updated": "2026-10-27",
-              "note": "Change console-sdlc clôturé et archivé le 2026-10-27."
+              "note": "console-sdlc archivé (5 specs ajoutées) ; 0 change ouvert."
             },
             {
               "id": "docs_features",
               "label": "features.md à jour",
               "status": "done",
               "updated": "2026-10-27",
-              "note": "Change console-sdlc clôturé et archivé le 2026-10-27."
+              "note": "docs/features.md créé."
             },
             {
               "id": "docs_architecture",
               "label": "architecture.md à jour si archi / infra",
               "status": "done",
               "updated": "2026-10-27",
-              "note": "Change console-sdlc clôturé et archivé le 2026-10-27."
+              "note": "docs/architecture/architecture.md créé."
             },
             {
               "id": "docs_runbook",
               "label": "runbook.md à jour si setup / env / procédure",
               "status": "done",
               "updated": "2026-10-27",
-              "note": "Change console-sdlc clôturé et archivé le 2026-10-27."
+              "note": "docs/ops/runbook.md à jour (8 fiches + contacts)."
             },
             {
               "id": "monitoring",
               "label": "Suivi post-déploiement (logs, métriques, incidents)",
               "status": "done",
               "updated": "2026-10-27",
-              "note": "Change console-sdlc clôturé et archivé le 2026-10-27."
+              "note": "Supervision en place ; journaux vides → non mesuré."
             },
             {
               "id": "retro",
               "label": "Écarts et retour consignés",
               "status": "done",
               "updated": "2026-10-27",
-              "note": "Change console-sdlc clôturé et archivé le 2026-10-27."
+              "note": "docs/retro/2026-10-27.md."
+            },
+            {
+              "id": "metrics",
+              "label": "Indicateurs calculés (runs, déploys, history)",
+              "status": "done",
+              "updated": "2026-10-27",
+              "note": "docs/metrics/indicateurs.md (avancement/qualité mesurés ; coûts/délais non mesurés)."
+            },
+            {
+              "id": "client_report",
+              "label": "Rapport client rédigé",
+              "status": "done",
+              "updated": "2026-10-27",
+              "note": "docs/client/2026-10-27.md."
             }
           ],
           "status": "done"
@@ -749,58 +776,59 @@
       "lots": [
         {
           "id": "L1",
-          "name": "1 · Socle"
+          "name": "1 · Socle et configuration"
         },
         {
           "id": "L2",
-          "name": "2 · Projets, dépôts et ingestion"
+          "name": "2 · Gabarits documentaires (templates/docs/)"
         },
         {
           "id": "L3",
-          "name": "3 · Features, tâches et suivi"
+          "name": "3 · CI et déploiement"
         },
         {
           "id": "L4",
-          "name": "4 · Gates et qualité"
+          "name": "4 · Adaptateurs et passation"
         },
         {
           "id": "L5",
-          "name": "5 · Équipe et processus"
+          "name": "5 · Skills de cadrage et de conception"
         },
         {
           "id": "L6",
-          "name": "6 · Revue, décisions et agents"
+          "name": "6 · Skills de construction et d'exploitation"
         },
         {
           "id": "L7",
-          "name": "7 · Vues restantes"
+          "name": "7 · Tableau de bord suivi-projet"
         },
         {
           "id": "L8",
-          "name": "8 · Finition et recette"
+          "name": "8 · Évolution de la skill suivi-taches (copie du dépôt)"
+        },
+        {
+          "id": "L9",
+          "name": "9 · Installation dans un projet existant"
+        },
+        {
+          "id": "L10",
+          "name": "10 · Écarts du § 13 révélés par les tests de bout en bout"
+        },
+        {
+          "id": "L11",
+          "name": "11 · Plugin OpenCode ai-sdlc-tracker (copie distribuée)"
         }
       ],
       "tasks": [
         {
           "id": "1.1",
           "lot": "L1",
-          "title": "Initialiser apps/console/",
-          "text": "Initialiser `apps/console/` (backend FastAPI, frontend React/Vite, `pyproject.toml`, `package.json`) et la commande `sdlc-console`",
+          "title": "AGENTS.md : principes du § 2, règle de premier lancement (sdlc-init si sdlc.config.yaml…",
+          "text": "`AGENTS.md` : principes du § 2, règle de premier lancement (`sdlc-init` si `sdlc.config.yaml` absent), rôles, conventions de rédaction, Definition of Done, liste des skills",
           "status": "done",
-          "updated": "2026-10-20",
-          "note": "Squelette backend/frontend + CLI créés ; 4 tests CLI OK, 1 test FastAPI ignoré (dépendances non installées) ; compileall OK.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Initialisation du squelette backend/frontend et de la CLI."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Squelette backend/frontend + CLI créés ; 4 tests CLI OK, 1 test FastAPI ignoré (dépendances non installées) ; compileall OK."
-            }
-          ],
+          "updated": "2026-10-11",
+          "note": "Fait par OpenCode (kimi). La session Kimi a continué après son arrêt et a réécrit <code>AGENTS.md<\/code> à 13:25 ; corrections de relecture réappliquées par Claude Code (interdits propres au framework retirés, revérification par l'orchestrateur).",
+          "history": [],
           "executor": null,
           "reviewer": null,
           "review_iteration": null,
@@ -814,23 +842,12 @@
         {
           "id": "1.2",
           "lot": "L1",
-          "title": "Écrire le schéma JSON de sdlc.config.yaml et la validation au démarrage",
-          "text": "Écrire le schéma JSON de `sdlc.config.yaml` et la validation au démarrage",
+          "title": "CLAUDE.md : @AGENTS.md + spécificités Claude Code (listes d'outils comme levier fiable,…",
+          "text": "`CLAUDE.md` : `@AGENTS.md` + spécificités Claude Code (listes d'outils comme levier fiable, pas de git en écriture)",
           "status": "done",
-          "updated": "2026-10-20",
-          "note": "Schéma JSON 2020-12 + chargement PyYAML/jsonschema ; 16 tests OK (FastAPI inclus), ruff et mypy verts, venv Python 3.14.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Schéma JSON 2020-12 + chargement PyYAML/jsonschema ; validation au démarrage et dans doctor ; 15 tests OK, 1 skip FastAPI."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Schéma JSON 2020-12 + chargement PyYAML/jsonschema ; 16 tests OK (FastAPI inclus), ruff et mypy verts, venv Python 3.14."
-            }
-          ],
+          "updated": "2026-10-11",
+          "note": "Fait par OpenCode (kimi-k2.7-code) ; relu par Claude Code le 2026-10-11 : 5 corrections (interdits propres au framework retirés d'<code>AGENTS.md<\/code>, règle de revérification par l'orchestrateur ajoutée, sévérité « basse », limite <code>embed_max_kb<\/code> totale, sens de génération des adaptateurs dans le README).",
+          "history": [],
           "executor": null,
           "reviewer": null,
           "review_iteration": null,
@@ -844,23 +861,12 @@
         {
           "id": "1.3",
           "lot": "L1",
-          "title": "Créer la base SQLite, les réglages WAL/foreign_keys/busy_timeout et les migrations Alembic",
-          "text": "Créer la base SQLite, les réglages WAL/foreign_keys/busy_timeout et les migrations Alembic",
+          "title": "README.md : objet, installation dans un projet, premier lancement, arborescence, liens…",
+          "text": "`README.md` : objet, installation dans un projet, premier lancement, arborescence, liens vers la spec et les schémas",
           "status": "done",
-          "updated": "2026-10-20",
-          "note": "SQLite WAL/foreign_keys/NORMAL/busy_timeout, modèles Project, Alembic upgrade/downgrade ; 22 tests OK, ruff/mypy verts.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Base SQLite, réglages WAL/foreign_keys/busy_timeout et migrations Alembic."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "SQLite WAL/foreign_keys/NORMAL/busy_timeout, modèles Project, Alembic upgrade/downgrade ; 22 tests OK, ruff/mypy verts."
-            }
-          ],
+          "updated": "2026-10-11",
+          "note": "Fait par OpenCode (kimi-k2.7-code) ; relu par Claude Code le 2026-10-11 : 5 corrections (interdits propres au framework retirés d'<code>AGENTS.md<\/code>, règle de revérification par l'orchestrateur ajoutée, sévérité « basse », limite <code>embed_max_kb<\/code> totale, sens de génération des adaptateurs dans le README).",
+          "history": [],
           "executor": null,
           "reviewer": null,
           "review_iteration": null,
@@ -874,18 +880,12 @@
         {
           "id": "1.4",
           "lot": "L1",
-          "title": "Implémenter init, serve, doctor et schema status|migrate ; écoute 127.0.0.2 uniquement",
-          "text": "Implémenter `init`, `serve`, `doctor` et `schema status|migrate` ; écoute `127.0.0.2` uniquement",
+          "title": "sdlc.config.example.yaml",
+          "text": "`sdlc.config.example.yaml` : toutes les clés du § 4, commentées, valeurs autorisées indiquées",
           "status": "done",
-          "updated": "2026-10-20",
-          "note": "CLI init, schema status|migrate, doctor et serve avec contrôle de schéma et bind loopback ; 25 tests OK, ruff/mypy verts.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "CLI init, schema status|migrate, doctor et serve avec contrôle de schéma et bind loopback ; 25 tests OK, ruff/mypy verts."
-            }
-          ],
+          "updated": "2026-10-11",
+          "note": "Fait par OpenCode (kimi-k2.7-code) ; relu par Claude Code le 2026-10-11 : 5 corrections (interdits propres au framework retirés d'<code>AGENTS.md<\/code>, règle de revérification par l'orchestrateur ajoutée, sévérité « basse », limite <code>embed_max_kb<\/code> totale, sens de génération des adaptateurs dans le README).",
+          "history": [],
           "executor": null,
           "reviewer": null,
           "review_iteration": null,
@@ -899,78 +899,12 @@
         {
           "id": "1.5",
           "lot": "L1",
-          "title": "Implémenter la validation Host/Origin/Referer, le refus de tout bind hors 127.0.0.0/8, le jeton CSRF",
-          "text": "Implémenter la validation `Host`/`Origin`/`Referer`, le refus de tout bind hors `127.0.0.0/8`, le jeton CSRF (`GET /api/csrf`, `X-SDLC-CSRF`), CORS désactivé et `Content-Type: application/json` obligatoire",
+          "title": "Lien symbolique .claude/skills -> ../.agents/skills et arborescence templates/ vide prête",
+          "text": "Lien symbolique `.claude/skills -> ../.agents/skills` et arborescence `templates/` vide prête",
           "status": "done",
-          "updated": "2026-10-20",
-          "note": "Validation Host/Origin/Referer, CSRF signé, Content-Type JSON, CORS désactivé et en-têtes CSP ; 36 tests OK, ruff/mypy verts.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Validation Host/Origin/Referer, CORS désactivé, CSRF, Content-Type JSON et en-têtes de sécurité."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Validation Host/Origin/Referer, CSRF signé, Content-Type JSON, CORS désactivé et en-têtes CSP ; 36 tests OK, ruff/mypy verts."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "1.6",
-          "lot": "L1",
-          "title": "Ajouter les tests de sécurité locale",
-          "text": "Ajouter les tests de sécurité locale (bind, Host, Origin, Referer, CSRF, secrets), la matrice CI macOS/Linux/Windows-WSL et le test de joignabilité WSL2",
-          "status": "done",
-          "updated": "2026-10-20",
-          "note": "Tests Host/Origin/Referer/CSRF/secrets, redaction, CI backend matrice + frontend + WSL2 best effort ; 52 tests OK, ruff/mypy verts. WSL2 : smoke scripté, joignabilité réelle à valider sur poste Windows.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Tests de sécurité, matrice CI macOS/Linux/Windows et smoke test WSL2."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Tests Host/Origin/Referer/CSRF/secrets, redaction, CI backend matrice + frontend + WSL2 best effort ; 52 tests OK, ruff/mypy verts. WSL2 : smoke scripté, joignabilité réelle à valider sur poste Windows."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "1.7",
-          "lot": "L1",
-          "title": "Confiner les chemins d'ingestion",
-          "text": "Confiner les chemins d'ingestion : résolution absolue, refus de `..` et de tout chemin hors périmètre, test de path traversal",
-          "status": "done",
-          "updated": "2026-10-20",
-          "note": "resolve_within : résolution absolue, refus de .., hors racine, lien symbolique et secrets ; 8 tests. Intégration aux collecteurs en L1.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "resolve_within : résolution absolue, refus de .., hors racine, lien symbolique et secrets ; 8 tests. Intégration aux collecteurs en L1."
-            }
-          ],
+          "updated": "2026-10-11",
+          "note": "Fait par OpenCode (kimi-k2.7-code) ; relu par Claude Code le 2026-10-11 : 5 corrections (interdits propres au framework retirés d'<code>AGENTS.md<\/code>, règle de revérification par l'orchestrateur ajoutée, sévérité « basse », limite <code>embed_max_kb<\/code> totale, sens de génération des adaptateurs dans le README).",
+          "history": [],
           "executor": null,
           "reviewer": null,
           "review_iteration": null,
@@ -984,23 +918,12 @@
         {
           "id": "2.1",
           "lot": "L2",
-          "title": "Implémenter projects et repositories",
-          "text": "Implémenter `projects` et `repositories` (multi-dépôts, dépôt principal, `retired_at`, `dedup_group`)",
+          "title": "brief.md, exigences-nf.md, etat-des-lieux.md",
+          "text": "`brief.md`, `exigences-nf.md`, `etat-des-lieux.md`",
           "status": "done",
-          "updated": "2026-10-20",
-          "note": "Modèles Project/Repository, migration 0002, services multi-dépôts (principal, retrait, suppression, dedup_group, miroir/fork) ; 63 tests OK, ruff/mypy verts.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Modèles et services projects/repositories multi-dépôts, dépôt principal, retrait et dedup_group."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Modèles Project/Repository, migration 0002, services multi-dépôts (principal, retrait, suppression, dedup_group, miroir/fork) ; 63 tests OK, ruff/mypy verts."
-            }
-          ],
+          "updated": "2026-10-11",
+          "note": "14 gabarits écrits par OpenCode (kimi) avant son arrêt, vérifiés par DeepSeek puis relus par Claude Code : consignes <code>&lt;!-- --&gt;<\/code> et marqueurs présents, aucun commentaire imbriqué.",
+          "history": [],
           "executor": null,
           "reviewer": null,
           "review_iteration": null,
@@ -1014,23 +937,12 @@
         {
           "id": "2.2",
           "lot": "L2",
-          "title": "Implémenter persons et person_identities",
-          "text": "Implémenter `persons` et `person_identities` (emails, comptes GitHub/GitLab, bots, fusion auditée)",
+          "title": "adr.md (format avec statut, contexte, décision, conséquences, alternatives) et adr-index.md",
+          "text": "`adr.md` (format avec statut, contexte, décision, conséquences, alternatives) et `adr-index.md`",
           "status": "done",
-          "updated": "2026-10-20",
-          "note": "Modèles Person/PersonIdentity/PersonMerge/AuditEvent, migrations 0003-0004, résolution par email/compte, multi-emails, bots exclus des métriques d'équipe, fusion/dé-fusion auditée ; 82 tests OK, ruff/mypy verts.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Personnes canoniques, identités email/comptes, détection des bots, fusion et dé-fusion auditées."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Modèles Person/PersonIdentity/PersonMerge/AuditEvent, migrations 0003-0004, résolution par email/compte, multi-emails, bots exclus des métriques d'équipe, fusion/dé-fusion auditée ; 82 tests OK, ruff/mypy verts."
-            }
-          ],
+          "updated": "2026-10-11",
+          "note": "14 gabarits écrits par OpenCode (kimi) avant son arrêt, vérifiés par DeepSeek puis relus par Claude Code : consignes <code>&lt;!-- --&gt;<\/code> et marqueurs présents, aucun commentaire imbriqué.",
+          "history": [],
           "executor": null,
           "reviewer": null,
           "review_iteration": null,
@@ -1044,23 +956,12 @@
         {
           "id": "2.3",
           "lot": "L2",
-          "title": "Implémenter l'ingestion Git incrémentale et idempotente",
-          "text": "Implémenter l'ingestion Git incrémentale et idempotente (`git log --numstat`, trailers IA, `commit_fingerprint`)",
+          "title": "menaces.md (analyse STRIDE légère)",
+          "text": "`menaces.md` (analyse STRIDE légère)",
           "status": "done",
-          "updated": "2026-10-20",
-          "note": "Modèles Commit/IngestionRun, migration 0005, ingestion Git incrémentale et idempotente (numstat, trailers IA, empreinte normative, reprise depuis la dernière ingestion, échec tracé) ; 90 tests OK, ruff/mypy verts.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Ingestion Git incrémentale et idempotente : commits, numstat, trailers IA, empreinte normative et runs d'ingestion."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Modèles Commit/IngestionRun, migration 0005, ingestion Git incrémentale et idempotente (numstat, trailers IA, empreinte normative, reprise depuis la dernière ingestion, échec tracé) ; 90 tests OK, ruff/mypy verts."
-            }
-          ],
+          "updated": "2026-10-11",
+          "note": "14 gabarits écrits par OpenCode (kimi) avant son arrêt, vérifiés par DeepSeek puis relus par Claude Code : consignes <code>&lt;!-- --&gt;<\/code> et marqueurs présents, aucun commentaire imbriqué.",
+          "history": [],
           "executor": null,
           "reviewer": null,
           "review_iteration": null,
@@ -1074,23 +975,12 @@
         {
           "id": "2.4",
           "lot": "L2",
-          "title": "Implémenter les collecteurs GitHub et GitLab",
-          "text": "Implémenter les collecteurs GitHub et GitLab (PR/MR, revues, approbations, ETag, pagination, backoff, mode fichier)",
+          "title": "runbook.md et runbook-fiche.md",
+          "text": "`runbook.md` et `runbook-fiche.md`",
           "status": "done",
-          "updated": "2026-10-20",
-          "note": "Modèles MR/revues/approbations, migration 0006, collecteurs GitHub/GitLab normalisés (PR/MR, revues, approbations), ETag persistant, pagination, backoff quota, mode fichier et échecs tracés ; 100 tests OK, ruff/mypy verts.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Collecteurs GitHub/GitLab : PR/MR, revues, approbations, ETag, pagination, backoff et mode fichier."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Modèles MR/revues/approbations, migration 0006, collecteurs GitHub/GitLab normalisés (PR/MR, revues, approbations), ETag persistant, pagination, backoff quota, mode fichier et échecs tracés ; 100 tests OK, ruff/mypy verts."
-            }
-          ],
+          "updated": "2026-10-11",
+          "note": "14 gabarits écrits par OpenCode (kimi) avant son arrêt, vérifiés par DeepSeek puis relus par Claude Code : consignes <code>&lt;!-- --&gt;<\/code> et marqueurs présents, aucun commentaire imbriqué.",
+          "history": [],
           "executor": null,
           "reviewer": null,
           "review_iteration": null,
@@ -1104,18 +994,12 @@
         {
           "id": "2.5",
           "lot": "L2",
-          "title": "Ajouter les fixtures hors réseau GitHub/GitLab/CI et les tests d'échec",
-          "text": "Ajouter les fixtures hors réseau GitHub/GitLab/CI et les tests d'échec (quota, jeton, réseau)",
+          "title": "recette.md (matrice scénario → test → résultat)",
+          "text": "`recette.md` (matrice scénario → test → résultat)",
           "status": "done",
-          "updated": "2026-10-20",
-          "note": "Fixtures hors réseau GitHub/GitLab/CI, tests de quota, jeton et coupure réseau, mode fichier sans appel réseau ; 106 tests OK, ruff/mypy verts.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Fixtures hors réseau GitHub/GitLab/CI, tests de quota, jeton et coupure réseau, mode fichier sans appel réseau ; 106 tests OK, ruff/mypy verts."
-            }
-          ],
+          "updated": "2026-10-11",
+          "note": "14 gabarits écrits par OpenCode (kimi) avant son arrêt, vérifiés par DeepSeek puis relus par Claude Code : consignes <code>&lt;!-- --&gt;<\/code> et marqueurs présents, aucun commentaire imbriqué.",
+          "history": [],
           "executor": null,
           "reviewer": null,
           "review_iteration": null,
@@ -1129,83 +1013,12 @@
         {
           "id": "2.6",
           "lot": "L2",
-          "title": "Implémenter la déduplication multi-dépôts, le badge « dédoublonnage appliqué » et…",
-          "text": "Implémenter la déduplication multi-dépôts, le badge « dédoublonnage appliqué » et l'agrégation sans double comptage",
+          "title": "change-request.md, incident-post-mortem.md, retro.md, client-report.md, release-notes.md",
+          "text": "`change-request.md`, `incident-post-mortem.md`, `retro.md`, `client-report.md`, `release-notes.md`",
           "status": "done",
-          "updated": "2026-10-20",
-          "note": "Agrégation multi-dépôts : déduplication par empreinte et dedup_group, origine principale, badge, doublons potentiels non déclarés, métriques par dépôt et filtre ; 115 tests OK, ruff/mypy verts.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Agrégation multi-dépôts : déduplication par empreinte et dedup_group, origine, badge et doublons potentiels."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Agrégation multi-dépôts : déduplication par empreinte et dedup_group, origine principale, badge, doublons potentiels non déclarés, métriques par dépôt et filtre ; 115 tests OK, ruff/mypy verts."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "2.7",
-          "lot": "L2",
-          "title": "Implémenter l'archivage/suppression d'un dépôt et la réélection du dépôt principal",
-          "text": "Implémenter l'archivage/suppression d'un dépôt et la réélection du dépôt principal",
-          "status": "done",
-          "updated": "2026-10-20",
-          "note": "Retrait audité avec historique conservé, suppression définitive confirmée, cascadée et auditée, réélection du principal et refus du dernier dépôt ; 121 tests OK, ruff/mypy verts.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Cycle de vie des dépôts : retrait audité, suppression définitive confirmée et cascadée, réélection du principal."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Retrait audité avec historique conservé, suppression définitive confirmée, cascadée et auditée, réélection du principal et refus du dernier dépôt ; 121 tests OK, ruff/mypy verts."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "2.8",
-          "lot": "L2",
-          "title": "Ingérer runs.jsonl et deploys.jsonl",
-          "text": "Ingérer `runs.jsonl` et `deploys.jsonl` (agents, déploiements, versions, statuts, rollbacks)",
-          "status": "done",
-          "updated": "2026-10-20",
-          "note": "Modèles TaskRun/Deployment, migration 0007, ingestion idempotente runs.jsonl/deploys.jsonl (statuts fermés, coûts/tokens, environnements, versions, rollback, origine ingérée/lancée) ; 130 tests OK, ruff/mypy verts.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Ingestion des journaux runs.jsonl et deploys.jsonl : runs d'agents, déploiements, versions, statuts et rollbacks."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Modèles TaskRun/Deployment, migration 0007, ingestion idempotente runs.jsonl/deploys.jsonl (statuts fermés, coûts/tokens, environnements, versions, rollback, origine ingérée/lancée) ; 130 tests OK, ruff/mypy verts."
-            }
-          ],
+          "updated": "2026-10-11",
+          "note": "14 gabarits écrits par OpenCode (kimi) avant son arrêt, vérifiés par DeepSeek puis relus par Claude Code : consignes <code>&lt;!-- --&gt;<\/code> et marqueurs présents, aucun commentaire imbriqué.",
+          "history": [],
           "executor": null,
           "reviewer": null,
           "review_iteration": null,
@@ -1219,18 +1032,12 @@
         {
           "id": "3.1",
           "lot": "L3",
-          "title": "Implémenter features, tasks, feature_repositories et task_repositories",
-          "text": "Implémenter `features`, `tasks`, `feature_repositories` et `task_repositories`",
+          "title": "templates/scripts/ci.sh",
+          "text": "`templates/scripts/ci.sh` : contrat de sortie du § 10, sections par stack, seuils lus dans la config",
           "status": "done",
-          "updated": "2026-10-20",
-          "note": "Modèles Feature/Task/FeatureRepository/TaskRepository, migration 0008, services multi-dépôts (clés uniques, statuts, dépôt principal, remplacement des liaisons, filtres) ; 137 tests OK, ruff/mypy verts.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Modèles Feature/Task/FeatureRepository/TaskRepository, migration 0008, services multi-dépôts (clés uniques, statuts, dépôt principal, remplacement des liaisons, filtres) ; 137 tests OK, ruff/mypy verts."
-            }
-          ],
+          "updated": "2026-10-11",
+          "note": "Relu et vérifié par Claude Code : <code>bash -n<\/code> OK, 22 tests unitaires de <code>check_thresholds.py<\/code> OK, <code>reports/summary.json<\/code> conforme.",
+          "history": [],
           "executor": null,
           "reviewer": null,
           "review_iteration": null,
@@ -1244,23 +1051,12 @@
         {
           "id": "3.2",
           "lot": "L3",
-          "title": "Ingérer docs/suivi/state.json et openspec/changes/*/tasks.md ; signaler les incohérences",
-          "text": "Ingérer `docs/suivi/state.json` et `openspec/changes/*/tasks.md` ; signaler les incohérences",
+          "title": "templates/ci/{github-actions,gitlab-ci,forgejo-actions,jenkins,none}/",
+          "text": "`templates/ci/{github-actions,gitlab-ci,forgejo-actions,jenkins,none}/`",
           "status": "done",
-          "updated": "2026-10-20",
-          "note": "Ingestion state.json et tasks.md (features/tâches, statuts dérivés, labels, fichiers, notes), comparaison case cochée/statut done et incohérences state-only/md-only, préservation des personnes et dépôts ; 146 tests OK, ruff/mypy verts, ingestion réelle 70 tâches/0 incohérence.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Ingestion de state.json et tasks.md : features, tâches et signalement des incohérences case cochée / statut done."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Ingestion state.json et tasks.md (features/tâches, statuts dérivés, labels, fichiers, notes), comparaison case cochée/statut done et incohérences state-only/md-only, préservation des personnes et dépôts ; 146 tests OK, ruff/mypy verts, ingestion réelle 70 tâches/0 incohérence."
-            }
-          ],
+          "updated": "2026-10-11",
+          "note": "5 pipelines (GitHub, GitLab, Forgejo, Jenkins, none) ; YAML validé par l'exécutant ; non exécutés sur un vrai serveur de CI.",
+          "history": [],
           "executor": null,
           "reviewer": null,
           "review_iteration": null,
@@ -1274,258 +1070,12 @@
         {
           "id": "3.3",
           "lot": "L3",
-          "title": "Implémenter la matrice de traçabilité exigence → scénario → test → tâche",
-          "text": "Implémenter la matrice de traçabilité exigence → scénario → test → tâche",
+          "title": "templates/deploy/<profil>/ pour les 8 profils",
+          "text": "`templates/deploy/<profil>/` pour les 8 profils : `README.md`, `deploy.md`, `runbook-sections.md`",
           "status": "done",
-          "updated": "2026-10-20",
-          "note": "Matrice de traçabilité depuis les specs et un manifeste explicite exigence→tests/tâches, scénarios liés, signalement des exigences sans test, export JSON ; 58 exigences, 107 scénarios, 14 couvertes, 44 signalées ; 151 tests OK, ruff/mypy verts.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Matrice de traçabilité exigence → scénario → test → tâche, manifeste explicite et signalement des exigences sans test."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Matrice de traçabilité depuis les specs et un manifeste explicite exigence→tests/tâches, scénarios liés, signalement des exigences sans test, export JSON ; 58 exigences, 107 scénarios, 14 couvertes, 44 signalées ; 151 tests OK, ruff/mypy verts."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "3.4",
-          "lot": "L3",
-          "title": "Générer le fichier de suivi",
-          "text": "Générer le fichier de suivi (HTML/JSON) et les routes `/api/projects/{id}/suivi` et `/suivi/status`",
-          "status": "done",
-          "updated": "2026-10-20",
-          "note": "Génération du suivi HTML/JSON (résumé, features, tâches, progression, échappement, mention fichier généré), routes /api/projects/{id}/suivi et /suivi/status, détection de fraîcheur ; 156 tests OK, ruff/mypy verts.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Génération du suivi HTML/JSON depuis la base et routes /api/projects/{id}/suivi et /suivi/status."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Génération du suivi HTML/JSON (résumé, features, tâches, progression, échappement, mention fichier généré), routes /api/projects/{id}/suivi et /suivi/status, détection de fraîcheur ; 156 tests OK, ruff/mypy verts."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "3.5",
-          "lot": "L3",
-          "title": "Ouvrir automatiquement la vue Suivi dès qu'elle est prête, une seule fois, avec lien persistant",
-          "text": "Ouvrir automatiquement la vue Suivi dès qu'elle est prête, une seule fois, avec lien persistant (`ui.open_suivi_on_ready`)",
-          "status": "done",
-          "updated": "2026-10-20",
-          "note": "Ouverture automatique du suivi une seule fois (stockage par génération, vue active et option désactivée), lien persistant, statut API open_on_ready/url, configuration CLI ui.open_suivi_on_ready et suivi_path, frontend React/Vitest ; 6 tests front, build OK, 157 tests Python.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Ouverture automatique du suivi une seule fois, lien persistant et option ui.open_suivi_on_ready (backend + frontend)."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Ouverture automatique du suivi une seule fois (stockage par génération, vue active et option désactivée), lien persistant, statut API open_on_ready/url, configuration CLI ui.open_suivi_on_ready et suivi_path, frontend React/Vitest ; 6 tests front, build OK, 157 tests Python."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "3.6",
-          "lot": "L3",
-          "title": "Ajouter le scénario de bout en bout « le suivi s'ouvre dès qu'il est prêt » et le test…",
-          "text": "Ajouter le scénario de bout en bout « le suivi s'ouvre dès qu'il est prêt » et le test d'accessibilité",
-          "status": "done",
-          "updated": "2026-10-20",
-          "note": "Scénario de bout en bout du suivi (génération, statut prêt, URL HTML, lien persistant) et tests d'accessibilité (App React + HTML généré : lang, main, caption, th scope, progress, time, absence de script/CSS externe) ; 159 tests Python, 8 tests Vitest, build OK.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Scénario de bout en bout du suivi (génération, statut prêt, URL HTML, lien persistant) et tests d'accessibilité (App React + HTML généré : lang, main, caption, th scope, progress, time, absence de script/CSS externe) ; 159 tests Python, 8 tests Vitest, build OK."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "3.7",
-          "lot": "L3",
-          "title": "Vue d'ensemble",
-          "text": "Vue d'ensemble : KPI avec source et « non mesuré », décisions en attente, pipeline, risques par catégorie",
-          "status": "done",
-          "updated": "2026-10-20",
-          "note": "Vue d'ensemble livrée : KPI avec source et non mesuré, décisions en attente triées par blocage, pipeline depuis state.json/tâches et risques par catégorie ; phases ingérées, migration 0009, API et écran React.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Vue d'ensemble : KPI avec source et non mesuré, décisions en attente, pipeline depuis state.json et risques par catégorie."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Vue d'ensemble livrée : KPI avec source et non mesuré, décisions en attente triées par blocage, pipeline depuis state.json/tâches et risques par catégorie ; phases ingérées, migration 0009, API et écran React."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "3.8",
-          "lot": "L3",
-          "title": "Liste et détail des features/tâches",
-          "text": "Liste et détail des features/tâches : filtres, rapport de tâche, incohérences `tasks.md` ↔ `state.json`",
-          "status": "done",
-          "updated": "2026-10-20",
-          "note": "Liste et détail des features/tâches livrés : filtres phase/gate conservés dans l'URL, détail de tâche avec fichiers/critères/statut/rapport, incohérences persistées et affichées ; routes GET features, tasks, détail et rapport ; 168 tests Python, 13 tests Vitest, build OK.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Liste et détail des features/tâches : filtres phase/gate, rapport de tâche, incohérences tasks.md/state.json."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Liste et détail des features/tâches livrés : filtres phase/gate conservés dans l'URL, détail de tâche avec fichiers/critères/statut/rapport, incohérences persistées et affichées ; routes GET features, tasks, détail et rapport ; 168 tests Python, 13 tests Vitest, build OK."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "3.9",
-          "lot": "L3",
-          "title": "API PATCH /tasks/{task_id} et CLI task set",
-          "text": "API `PATCH /tasks/{task_id}` et CLI `task set` : mise à jour atomique de `tasks.md`, `state.json` et HTML en < 2 s",
-          "status": "done",
-          "updated": "2026-10-20",
-          "note": "Mise à jour atomique livrée : PATCH /api/projects/{id}/tasks/{task_id} et CLI task set, écriture de tasks.md, state.json, HTML et JSON généré avec restauration en cas d'échec, durée mesurée < 2 s ; 174 tests Python, 13 tests Vitest, build OK.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Mise à jour atomique des statuts : API PATCH, CLI task set, écriture tasks.md/state.json/HTML/JSON avec rollback."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Mise à jour atomique livrée : PATCH /api/projects/{id}/tasks/{task_id} et CLI task set, écriture de tasks.md, state.json, HTML et JSON généré avec restauration en cas d'échec, durée mesurée < 2 s ; 174 tests Python, 13 tests Vitest, build OK."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "3.10",
-          "lot": "L3",
-          "title": "Watcher sur tasks.md et state.json",
-          "text": "Watcher sur `tasks.md` et `state.json` : resynchronisation des modifications externes, détection de conflit, SSE `suivi.updated`",
-          "status": "done",
-          "updated": "2026-10-20",
-          "note": "Watcher livré : polling de state.json/tasks.md, resynchronisation par ingestion, détection des divergences et événement SSE suivi.updated (routes /api/events et /api/projects/{id}/events), démarrage/arrêt via le lifespan ; 180 tests Python, 13 tests Vitest, build OK.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Watcher state.json/tasks.md, resynchronisation, conflits et SSE suivi.updated."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Watcher livré : polling de state.json/tasks.md, resynchronisation par ingestion, détection des divergences et événement SSE suivi.updated (routes /api/events et /api/projects/{id}/events), démarrage/arrêt via le lifespan ; 180 tests Python, 13 tests Vitest, build OK."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "3.11",
-          "lot": "L3",
-          "title": "Tests de non-régression",
-          "text": "Tests de non-régression : `done` ⇔ case cochée, pas de mode lot, échec d'écriture sans incohérence",
-          "status": "done",
-          "updated": "2026-10-20",
-          "note": "Tests de non-régression livrés : done ⇔ case cochée sur tous les statuts, mise à jour tâche par tâche sans mode lot (CLI multi-tâches refusée), échec d'écriture de state.json après tasks.md restauré sans incohérence ; 184 tests Python, 13 tests Vitest.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Tests de non-régression : done ⇔ case cochée, mise à jour tâche par tâche sans mode lot, échec d'écriture sans incohérence résiduelle."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Tests de non-régression livrés : done ⇔ case cochée sur tous les statuts, mise à jour tâche par tâche sans mode lot (CLI multi-tâches refusée), échec d'écriture de state.json après tasks.md restauré sans incohérence ; 184 tests Python, 13 tests Vitest."
-            }
-          ],
+          "updated": "2026-10-11",
+          "note": "8 profils × 3 fichiers ; commentaire HTML imbriqué corrigé par Claude Code dans <code>vps-compose/deploy.md<\/code>.",
+          "history": [],
           "executor": null,
           "reviewer": null,
           "review_iteration": null,
@@ -1539,23 +1089,12 @@
         {
           "id": "4.1",
           "lot": "L4",
-          "title": "Implémenter le moteur de gates, les verdicts et reports/gates/*.json",
-          "text": "Implémenter le moteur de gates, les verdicts et `reports/gates/*.json`",
+          "title": "templates/adapters/claude/",
+          "text": "`templates/adapters/claude/` : `CLAUDE.md`, `settings.json`, agents `implementer`, `reviewer`, `doc-writer`, `spec-challenger`, commandes",
           "status": "done",
-          "updated": "2026-10-20",
-          "note": "Moteur de gates livré : verdicts pass/warn/fail/waived/not_applicable/not_run, refus d'un pass sans preuve, not_run attendu bloquant, dérogations datées, définitions/runs/findings en base, rapports stables et archivés reports/gates/*.json, API dernier verdict et historique ; KPI gates alimenté.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Moteur de gates : verdicts fondés sur preuves, définitions, runs, findings et rapports reports/gates/*.json."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Moteur de gates livré : verdicts pass/warn/fail/waived/not_applicable/not_run, refus d'un pass sans preuve, not_run attendu bloquant, dérogations datées, définitions/runs/findings en base, rapports stables et archivés reports/gates/*.json, API dernier verdict et historique ; KPI gates alimenté."
-            }
-          ],
+          "updated": "2026-10-11",
+          "note": "Relu : deny git en écriture et secrets, agents avec listes d'outils. JSON validé par Claude Code.",
+          "history": [],
           "executor": null,
           "reviewer": null,
           "review_iteration": null,
@@ -1569,23 +1108,12 @@
         {
           "id": "4.2",
           "lot": "L4",
-          "title": "Implémenter le gate tests",
-          "text": "Implémenter le gate tests (JUnit, échecs, ignorés, instables, quarantaine)",
+          "title": "templates/adapters/opencode/",
+          "text": "`templates/adapters/opencode/` : `opencode.json`, agents, commandes",
           "status": "done",
-          "updated": "2026-10-20",
-          "note": "Gate de tests livré : parsing JUnit, échecs/erreurs bloquants, ignorés sur code modifié, détection des instables, quarantaine avec ticket et expiration, rapports de gate persistés.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Gate de tests : lecture JUnit, échecs, ignorés sur code modifié, instables et quarantaine."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Gate de tests livré : parsing JUnit, échecs/erreurs bloquants, ignorés sur code modifié, détection des instables, quarantaine avec ticket et expiration, rapports de gate persistés."
-            }
-          ],
+          "updated": "2026-10-11",
+          "note": "Relu : <code>\"*\"<\/code> d'abord puis règles spécifiques (dernière gagnante), <code>external_directory<\/code> refusé. JSON validé.",
+          "history": [],
           "executor": null,
           "reviewer": null,
           "review_iteration": null,
@@ -1599,23 +1127,12 @@
         {
           "id": "4.3",
           "lot": "L4",
-          "title": "Implémenter le gate couverture",
-          "text": "Implémenter le gate couverture (global, lignes modifiées, fichier) et les preuves Cobertura/lcov/JaCoCo",
+          "title": "templates/adapters/codex/",
+          "text": "`templates/adapters/codex/` : `config.toml`, agents `.toml`, `rules/sdlc.rules`",
           "status": "done",
-          "updated": "2026-10-20",
-          "note": "Gate de couverture livré : parsing Cobertura/lcov/JaCoCo, seuils global/lignes modifiées/fichier, findings par fichier, rapport de gate et KPI couverture alimenté.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Gate de couverture : seuils global, lignes modifiées et fichier, preuves Cobertura/lcov/JaCoCo."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Gate de couverture livré : parsing Cobertura/lcov/JaCoCo, seuils global/lignes modifiées/fichier, findings par fichier, rapport de gate et KPI couverture alimenté."
-            }
-          ],
+          "updated": "2026-10-11",
+          "note": "Relu : <code>sandbox_mode<\/code> par agent, règles <code>forbidden<\/code> pour git en écriture. TOML validé (5/5) par Claude Code.",
+          "history": [],
           "executor": null,
           "reviewer": null,
           "review_iteration": null,
@@ -1629,173 +1146,12 @@
         {
           "id": "4.4",
           "lot": "L4",
-          "title": "Implémenter le gate sécurité",
-          "text": "Implémenter le gate sécurité (SARIF, atteignabilité, secrets, conteneurs, IaC) et le SBOM",
+          "title": "templates/handoff/input.md et report.schema.json",
+          "text": "`templates/handoff/input.md` et `report.schema.json`",
           "status": "done",
-          "updated": "2026-10-20",
-          "note": "Gate de sécurité livré : SARIF, atteignabilité, secrets, conteneurs/IaC, SBOM CycloneDX/SPDX, blocage critique/haut atteignable, avertissements non atteignables et KPI vulnérabilités alimenté.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Gate de sécurité : SARIF, atteignabilité, secrets, conteneurs, IaC et SBOM."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Gate de sécurité livré : SARIF, atteignabilité, secrets, conteneurs/IaC, SBOM CycloneDX/SPDX, blocage critique/haut atteignable, avertissements non atteignables et KPI vulnérabilités alimenté."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "4.5",
-          "lot": "L4",
-          "title": "Implémenter le gate performance",
-          "text": "Implémenter le gate performance (budgets, `reports/perf/*.json`, signaux statiques)",
-          "status": "done",
-          "updated": "2026-10-20",
-          "note": "Gate de performance livré : budgets p95/p99, bundle/requêtes/mémoire, régressions par baseline, signaux statiques, rapports de gate et tests.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Gate de performance : budgets observés p95/p99, bundle/requêtes/mémoire, régressions et signaux statiques."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Gate de performance livré : budgets p95/p99, bundle/requêtes/mémoire, régressions par baseline, signaux statiques, rapports de gate et tests."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "4.6",
-          "lot": "L4",
-          "title": "Implémenter le gate données",
-          "text": "Implémenter le gate données (migration destructive, PII, sauvegarde/restauration, rétention)",
-          "status": "done",
-          "updated": "2026-10-20",
-          "note": "Gate de données livré : migrations destructives, PII dans les logs, sauvegarde vérifiée et restauration testée, alertes rétention et chiffrement, rapport de gate persisté.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Gate de données : migrations destructives, PII dans les logs, sauvegarde/restauration testée, rétention, chiffrement."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Gate de données livré : migrations destructives, PII dans les logs, sauvegarde vérifiée et restauration testée, alertes rétention et chiffrement, rapport de gate persisté."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "4.7",
-          "lot": "L4",
-          "title": "Implémenter les gates i18n et support des langages par tier, avec not_run par contrôle attendu",
-          "text": "Implémenter les gates i18n et support des langages par tier, avec `not_run` par contrôle attendu",
-          "status": "done",
-          "updated": "2026-10-20",
-          "note": "Gates i18n et langages livrés : parité/orphelines/chaînes en dur, détection des langages, adaptateurs et tiers depuis la config, unsupported_language bloquant, contrôles attendus par tier et couverture not_applicable pour tier 2.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Gates i18n et support des langages par tier, avec contrôles attendus et not_run explicites."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Gates i18n et langages livrés : parité/orphelines/chaînes en dur, détection des langages, adaptateurs et tiers depuis la config, unsupported_language bloquant, contrôles attendus par tier et couverture not_applicable pour tier 2."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "4.8",
-          "lot": "L4",
-          "title": "Implémenter les dérogations",
-          "text": "Implémenter les dérogations (finding ou gate run, expiration, approbateur, audit)",
-          "status": "done",
-          "updated": "2026-10-20",
-          "note": "Dérogations livrées : cible gate/run/finding, motif, propriétaire, approbateur, expiration, audit chaîné, verdict effectif waived puis fail à expiration, routes GET/POST et migration 0012.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Dérogations datées : cible gate run ou finding, propriétaire, approbateur, expiration, audit et verdict effectif."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Dérogations livrées : cible gate/run/finding, motif, propriétaire, approbateur, expiration, audit chaîné, verdict effectif waived puis fail à expiration, routes GET/POST et migration 0012."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "4.9",
-          "lot": "L4",
-          "title": "Relier les seuils à sdlc.config.yaml, stocker config_fingerprint et invalider le cache",
-          "text": "Relier les seuils à `sdlc.config.yaml`, stocker `config_fingerprint` et invalider le cache",
-          "status": "done",
-          "updated": "2026-10-20",
-          "note": "Seuils reliés à quality.* : couverture, performance, sécurité, données ; empreinte de configuration stockée sur gates/runs ; API gates et historique marquent recalculate_required quand l'empreinte change ; CLI serve transmet l'empreinte courante.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Source unique des seuils : lecture quality.*, config_fingerprint sur les runs et invalidation du cache des gates."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Seuils reliés à quality.* : couverture, performance, sécurité, données ; empreinte de configuration stockée sur gates/runs ; API gates et historique marquent recalculate_required quand l'empreinte change ; CLI serve transmet l'empreinte courante."
-            }
-          ],
+          "updated": "2026-10-11",
+          "note": "Schéma draft 2020-12 et exemple : JSON valide ; validation par <code>jsonschema<\/code> impossible (module absent).",
+          "history": [],
           "executor": null,
           "reviewer": null,
           "review_iteration": null,
@@ -1809,23 +1165,12 @@
         {
           "id": "5.1",
           "lot": "L5",
-          "title": "Implémenter les métriques d'équipe par personne et par dépôt",
-          "text": "Implémenter les métriques d'équipe par personne et par dépôt (commits, MR, revues, approbations, IA)",
+          "title": "sdlc-init",
+          "text": "`sdlc-init`",
           "status": "done",
-          "updated": "2026-10-20",
-          "note": "Métriques d'équipe livrées : commits par dépôt et total dédupliqué, MR, revues, approbations, lignes, dernière activité, part IA depuis trailers avec non mesuré si absente, bots exclus, route /api/projects/{id}/team et filtre dépôt/all.",
-          "history": [
-            {
-              "date": "2026-10-20",
-              "status": "doing",
-              "note": "Métriques d'équipe par personne et dépôt : commits, MR, revues, approbations, lignes, activité, part IA dédupliquée."
-            },
-            {
-              "date": "2026-10-20",
-              "status": "done",
-              "note": "Métriques d'équipe livrées : commits par dépôt et total dédupliqué, MR, revues, approbations, lignes, dernière activité, part IA depuis trailers avec non mesuré si absente, bots exclus, route /api/projects/{id}/team et filtre dépôt/all."
-            }
-          ],
+          "updated": "2026-10-11",
+          "note": "Vérifié par Claude Code sur un projet de test : <code>detect.sh<\/code> renvoie un JSON valide ; <code>render_adapters.py<\/code> génère 15 fichiers (Claude + Codex, sans OpenCode désactivé), aucun marqueur restant, autorisations limitées aux CLI activées. Pas de tests unitaires automatisés.",
+          "history": [],
           "executor": null,
           "reviewer": null,
           "review_iteration": null,
@@ -1839,203 +1184,12 @@
         {
           "id": "5.2",
           "lot": "L5",
-          "title": "Implémenter le bus factor, la propriété par zone",
-          "text": "Implémenter le bus factor, la propriété par zone (CODEOWNERS) et les alertes",
+          "title": "etat-des-lieux, cadrage, adr, spec-review, tdd",
+          "text": "`etat-des-lieux`, `cadrage`, `adr`, `spec-review`, `tdd`",
           "status": "done",
-          "updated": "2026-10-21",
-          "note": "Bus factor et propriété livrés : fichiers par commit, parsing CODEOWNERS, zones par dépôt, cumul 50 % sur 90 jours, propriétaires principal/secondaire, alertes bus factor 1, route team/ownership et migration 0013.",
-          "history": [
-            {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Bus factor et propriété : fichiers de commit, CODEOWNERS, zones, propriétaires principal/secondaire et alertes."
-            },
-            {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "Bus factor et propriété livrés : fichiers par commit, parsing CODEOWNERS, zones par dépôt, cumul 50 % sur 90 jours, propriétaires principal/secondaire, alertes bus factor 1, route team/ownership et migration 0013."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "5.3",
-          "lot": "L5",
-          "title": "Implémenter la chaîne de validation auteur → relecteur agent → humain",
-          "text": "Implémenter la chaîne de validation auteur → relecteur agent → humain",
-          "status": "done",
-          "updated": "2026-10-21",
-          "note": "Chaîne de validation livrée : auteur → relecteur agent → approbation humaine, statuts par MR, taux agent/humain/complétude par dépôt, intégration à /team et route /team/validation.",
-          "history": [
-            {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Chaîne de validation auteur → relecteur agent → humain, taux de revues agent et d'approbations humaines."
-            },
-            {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "Chaîne de validation livrée : auteur → relecteur agent → approbation humaine, statuts par MR, taux agent/humain/complétude par dépôt, intégration à /team et route /team/validation."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "5.4",
-          "lot": "L5",
-          "title": "Implémenter la détection de processus",
-          "text": "Implémenter la détection de processus (branches, merges, tags, protections, CI) et la confiance",
-          "status": "done",
-          "updated": "2026-10-21",
-          "note": "Détection de processus livrée : lecture branches/tags/merges/CI, profils GitHub Flow (+releases), Git Flow, trunk-based, GitLab Flow, signaux et confiance, non identifiable motivé, route /process.",
-          "history": [
-            {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Détection de processus : branches, merges, tags, protections, CI, profils et confiance."
-            },
-            {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "Détection de processus livrée : lecture branches/tags/merges/CI, profils GitHub Flow (+releases), Git Flow, trunk-based, GitLab Flow, signaux et confiance, non identifiable motivé, route /process."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "5.5",
-          "lot": "L5",
-          "title": "Implémenter le profil par dépôt, l'agrégation projet et la surcharge auditée",
-          "text": "Implémenter le profil par dépôt, l'agrégation projet et la surcharge auditée",
-          "status": "done",
-          "updated": "2026-10-21",
-          "note": "Profils par dépôt et agrégation livrés : profil dominant, divergences sans moyenne, surcharge repository/projet datée, motivée et auditée, API PUT /process/override, migration 0014.",
-          "history": [
-            {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Profils par dépôt, agrégation projet, divergences et surcharge manuelle datée/motivée/auditée."
-            },
-            {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "Profils par dépôt et agrégation livrés : profil dominant, divergences sans moyenne, surcharge repository/projet datée, motivée et auditée, API PUT /process/override, migration 0014."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "5.6",
-          "lot": "L5",
-          "title": "Implémenter les métriques DORA",
-          "text": "Implémenter les métriques DORA (lead time, fréquence, CFR, MTTR) avec sources et « non mesuré »",
-          "status": "done",
-          "updated": "2026-10-21",
-          "note": "DORA : fréquence, CFR, lead time et MTTR avec fenêtre, sources et non mesuré.",
-          "history": [
-            {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Métriques DORA : lead time, fréquence, CFR, MTTR avec fenêtre, sources et non mesuré."
-            },
-            {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "DORA : fréquence, CFR, lead time et MTTR avec fenêtre, sources et non mesuré."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "5.7",
-          "lot": "L5",
-          "title": "Ajouter le corpus étiqueté, la commande process corpus et le rapport de précision ≥ 80 %",
-          "text": "Ajouter le corpus étiqueté, la commande `process corpus` et le rapport de précision ≥ 80 %",
-          "status": "done",
-          "updated": "2026-10-21",
-          "note": "Corpus de processus étiqueté, commande process corpus et rapport de précision.",
-          "history": [
-            {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Corpus de processus étiqueté, commande process corpus et rapport de précision ≥ 80 %."
-            },
-            {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "Corpus de processus étiqueté, commande process corpus et rapport de précision."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "5.8",
-          "lot": "L5",
-          "title": "Afficher le flux de processus avec ses gates",
-          "text": "Afficher le flux de processus avec ses gates (feature, release, hotfix, recette, go/no-go)",
-          "status": "done",
-          "updated": "2026-10-21",
-          "note": "Flux feature/release/hotfix avec gates et liens vers leurs preuves.",
-          "history": [
-            {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Flux de processus avec gates feature/release/hotfix, liens vers les preuves de gates."
-            },
-            {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "Flux feature/release/hotfix avec gates et liens vers leurs preuves."
-            }
-          ],
+          "updated": "2026-10-11",
+          "note": "5 skills relues (frontmatter name + description) ; <code>new_adr.py<\/code> testé : ADR-001 créé et index mis à jour.",
+          "history": [],
           "executor": null,
           "reviewer": null,
           "review_iteration": null,
@@ -2049,23 +1203,12 @@
         {
           "id": "6.1",
           "lot": "L6",
-          "title": "Implémenter la sélection du relecteur",
-          "text": "Implémenter la sélection du relecteur (agent, modèle, famille) et l'affichage de l'indépendance",
+          "title": "ci-setup, recette, deploy-procedure, runbook, changelog",
+          "text": "`ci-setup`, `recette`, `deploy-procedure`, `runbook`, `changelog`",
           "status": "done",
-          "updated": "2026-10-21",
-          "note": "Sélection du relecteur indépendant agent/modèle/famille et niveaux d'indépendance.",
-          "history": [
-            {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Sélection du relecteur indépendant : agent, modèle, famille et niveau d'indépendance."
-            },
-            {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "Sélection du relecteur indépendant agent/modèle/famille et niveaux d'indépendance."
-            }
-          ],
+          "updated": "2026-10-11",
+          "note": "Relu par Claude Code : 5 skills, frontmatter conforme, tous les gabarits cités existent.",
+          "history": [],
           "executor": null,
           "reviewer": null,
           "review_iteration": null,
@@ -2079,323 +1222,12 @@
         {
           "id": "6.2",
           "lot": "L6",
-          "title": "Construire le paquet aveugle",
-          "text": "Construire le paquet aveugle (spec, diff, preuves, ADR) et son empreinte",
+          "title": "change-request, hotfix, retro, metrics, client-report",
+          "text": "`change-request`, `hotfix`, `retro`, `metrics`, `client-report`",
           "status": "done",
-          "updated": "2026-10-21",
-          "note": "Paquet de revue aveugle avec spec, diff, preuves, ADR et empreinte.",
-          "history": [
-            {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Paquet de revue aveugle : spec, diff, preuves, ADR, empreinte et fichier téléchargeable."
-            },
-            {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "Paquet de revue aveugle avec spec, diff, preuves, ADR et empreinte."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "6.3",
-          "lot": "L6",
-          "title": "Implémenter le schéma review.schema.json, le rapport structuré et la fiche de décision",
-          "text": "Implémenter le schéma `review.schema.json`, le rapport structuré et la fiche de décision",
-          "status": "done",
-          "updated": "2026-10-21",
-          "note": "Schéma review.schema.json, rapport structuré et fiche de décision.",
-          "history": [
-            {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Schéma review.schema.json, rapport structuré, fiche de décision et validation des findings."
-            },
-            {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "Schéma review.schema.json, rapport structuré et fiche de décision."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "6.4",
-          "lot": "L6",
-          "title": "Implémenter la décision humaine",
-          "text": "Implémenter la décision humaine (approuver, conditions, rejeter, info) et l'audit",
-          "status": "done",
-          "updated": "2026-10-21",
-          "note": "Décisions humaines approuver/conditions/rejeter/info, motif, acteur et audit.",
-          "history": [
-            {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Décision humaine auditée : approbation, conditions, rejet, info, acteur, motif, portée."
-            },
-            {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "Décisions humaines approuver/conditions/rejeter/info, motif, acteur et audit."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "6.5",
-          "lot": "L6",
-          "title": "Implémenter le runner d'agents",
-          "text": "Implémenter le runner d'agents : modèles de commande, préflight, concurrence, file",
-          "status": "done",
-          "updated": "2026-10-21",
-          "note": "Runner d'agents : modèles de commande, préflight, file et concurrence.",
-          "history": [
-            {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Runner d'agents : modèles de commande, préflight, concurrence, file et lancement."
-            },
-            {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "Runner d'agents : modèles de commande, préflight, file et concurrence."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "6.6",
-          "lot": "L6",
-          "title": "Implémenter le groupe de processus, l'annulation, le crash/timeout et la conservation des logs",
-          "text": "Implémenter le groupe de processus, l'annulation, le crash/timeout et la conservation des logs",
-          "status": "done",
-          "updated": "2026-10-21",
-          "note": "Cycle de vie des runs : annulation, timeout, crash et logs conservés.",
-          "history": [
-            {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Cycle de vie des runs : groupe de processus, annulation, crash, timeout et conservation des logs."
-            },
-            {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "Cycle de vie des runs : annulation, timeout, crash et logs conservés."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "6.7",
-          "lot": "L6",
-          "title": "Implémenter le budget",
-          "text": "Implémenter le budget (échantillonnage, arrêt au plafond, coût réel, dépassement signalé)",
-          "status": "done",
-          "updated": "2026-10-21",
-          "note": "Budget des runs : estimation, arrêt au plafond, coût réel et dépassement signalé.",
-          "history": [
-            {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Budget des runs : estimation cumulée, arrêt au plafond, coût réel et dépassement signalé."
-            },
-            {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "Budget des runs : estimation, arrêt au plafond, coût réel et dépassement signalé."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "6.8",
-          "lot": "L6",
-          "title": "Purger l'environnement des jetons, appliquer la lecture seule et refuser Git en écriture",
-          "text": "Purger l'environnement des jetons, appliquer la lecture seule et refuser Git en écriture",
-          "status": "done",
-          "updated": "2026-10-21",
-          "note": "Environnement agent purgé, lecture seule signalée, Git en écriture refusé par garde et audité.",
-          "history": [
-            {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Purger l'environnement des jetons, lecture seule des revues et refus audité des écritures Git."
-            },
-            {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "Environnement agent purgé, lecture seule signalée, Git en écriture refusé par garde et audité."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "6.9",
-          "lot": "L6",
-          "title": "Diffuser les logs en SSE, en texte échappé, avec aria-live et sans déplacement du focus",
-          "text": "Diffuser les logs en SSE, en texte échappé, avec `aria-live` et sans déplacement du focus",
-          "status": "done",
-          "updated": "2026-10-21",
-          "note": "SSE des logs et de l'état, texte échappé côté React, aria-live sans déplacement du focus.",
-          "history": [
-            {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Logs d'agent en SSE, texte échappé, aria-live et focus stable."
-            },
-            {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "SSE des logs et de l'état, texte échappé côté React, aria-live sans déplacement du focus."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "6.10",
-          "lot": "L6",
-          "title": "Escalade après max_iterations",
-          "text": "Escalade après `max_iterations` : tâche `blocked`, notification humaine, itérations conservées",
-          "status": "done",
-          "updated": "2026-10-21",
-          "note": "Escalade après max_iterations et task_timeout_min : tâche bloquée, notification acquittable et itérations auditées.",
-          "history": [
-            {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Escalade après max_iterations : tâche bloquée, notification humaine et itérations auditées."
-            },
-            {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "Escalade après max_iterations et task_timeout_min : tâche bloquée, notification acquittable et itérations auditées."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "6.11",
-          "lot": "L6",
-          "title": "Journal des runs",
-          "text": "Journal des runs (agent, rôle, modèle, statut, durée, coût, tokens) et taux d'indépendance avec seuil 10 %",
-          "status": "done",
-          "updated": "2026-10-21",
-          "note": "Journal unifié ingéré/lancé, filtres, durée, coût, tokens et taux d'indépendance avec seuil 10 % audité.",
-          "history": [
-            {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Journal unifié des runs, filtres, durée/coût/tokens et taux d'indépendance à 10 %."
-            },
-            {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "Journal unifié ingéré/lancé, filtres, durée, coût, tokens et taux d'indépendance avec seuil 10 % audité."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "6.12",
-          "lot": "L6",
-          "title": "Redaction étendue",
-          "text": "Redaction étendue (exports, `stats_json`, journaux) et CSP vérifiée en revue",
-          "status": "done",
-          "updated": "2026-10-21",
-          "note": "Redaction des exports, stats_json, journaux et paquets de revue ; CSP stricte vérifiée en revue.",
-          "history": [
-            {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Redaction étendue aux exports, stats_json, journaux et paquets de revue ; CSP vérifiée."
-            },
-            {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "Redaction des exports, stats_json, journaux et paquets de revue ; CSP stricte vérifiée en revue."
-            }
-          ],
+          "updated": "2026-10-11",
+          "note": "Relu : 5 skills ; <code>metrics.py<\/code> : 11 tests OK relancés par Claude Code. Champs optionnels <code>spec_freeze_ts<\/code> / <code>feature<\/code> ajoutés au § 12 de la spec.",
+          "history": [],
           "executor": null,
           "reviewer": null,
           "review_iteration": null,
@@ -2409,23 +1241,12 @@
         {
           "id": "7.1",
           "lot": "L7",
-          "title": "Vue Sécurité",
-          "text": "Vue Sécurité : findings, SBOM, licences, dérogations, surface agentique",
+          "title": "collect.py : normalisation des sources du § 11, avec jeux d'essai dans tests/fixtures/",
+          "text": "`collect.py` : normalisation des sources du § 11, avec jeux d'essai dans `tests/fixtures/`",
           "status": "done",
-          "updated": "2026-10-21",
-          "note": "Vue Sécurité alimentée par le gate, findings, SBOM/licences, dérogations et surface agentique ; API et composant testés.",
-          "history": [
-            {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Vue Sécurité : findings, SBOM, licences, dérogations et surface agentique."
-            },
-            {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "Vue Sécurité alimentée par le gate, findings, SBOM/licences, dérogations et surface agentique ; API et composant testés."
-            }
-          ],
+          "updated": "2026-10-11",
+          "note": "Corrigé par OpenCode (deepseek) puis vérifié par Claude Code : 29 tests OK ; premier lancement sur la fixture → couverture 85 %, 3 vulnérabilités (2 bloquantes), historique à 1 point sans doublon, schéma découvert ; rendu contrôlé en capture.",
+          "history": [],
           "executor": null,
           "reviewer": null,
           "review_iteration": null,
@@ -2439,23 +1260,12 @@
         {
           "id": "7.2",
           "lot": "L7",
-          "title": "Vue Performance & données",
-          "text": "Vue Performance & données : budgets, signaux, PII, migrations, sauvegardes",
+          "title": "generate.py + gabarit dérivé de la maquette",
+          "text": "`generate.py` + gabarit dérivé de la maquette",
           "status": "done",
-          "updated": "2026-10-21",
-          "note": "Vue Performance & données : budgets, cas, signaux, PII, migrations, sauvegarde, rétention et schéma ; API et composant testés.",
-          "history": [
-            {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Vue Performance & données : budgets, signaux, PII, migrations et sauvegardes."
-            },
-            {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "Vue Performance & données : budgets, cas, signaux, PII, migrations, sauvegarde, rétention et schéma ; API et composant testés."
-            }
-          ],
+          "updated": "2026-10-11",
+          "note": "Corrigé par OpenCode (deepseek) puis vérifié par Claude Code : 29 tests OK ; premier lancement sur la fixture → couverture 85 %, 3 vulnérabilités (2 bloquantes), historique à 1 point sans doublon, schéma découvert ; rendu contrôlé en capture.",
+          "history": [],
           "executor": null,
           "reviewer": null,
           "review_iteration": null,
@@ -2469,143 +1279,12 @@
         {
           "id": "7.3",
           "lot": "L7",
-          "title": "Vue Agents IA",
-          "text": "Vue Agents IA : runs, coûts, escalades, indépendance, journal",
+          "title": "Tests automatisés",
+          "text": "Tests automatisés (collecte et génération) et `SKILL.md`",
           "status": "done",
-          "updated": "2026-10-21",
-          "note": "Vue Agents IA : journal filtrable, coûts/tokens, escalades, indépendance et journal SSE intégré.",
-          "history": [
-            {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Vue Agents IA : runs, coûts, escalades, indépendance et journal SSE."
-            },
-            {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "Vue Agents IA : journal filtrable, coûts/tokens, escalades, indépendance et journal SSE intégré."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "7.4",
-          "lot": "L7",
-          "title": "Vue Documentation",
-          "text": "Vue Documentation : fraîcheur, lecteur Markdown, mention « fichier généré, ne pas modifier », régénération, suivi",
-          "status": "done",
-          "updated": "2026-10-21",
-          "note": "Vue Documentation : inventaire, fraîcheur, lecteur Markdown sûr, mention générée et régénération du suivi.",
-          "history": [
-            {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Vue Documentation : fraîcheur, lecteur Markdown sûr, mention générée, régénération."
-            },
-            {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "Vue Documentation : inventaire, fraîcheur, lecteur Markdown sûr, mention générée et régénération du suivi."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "7.5",
-          "lot": "L7",
-          "title": "Vue Configuration",
-          "text": "Vue Configuration : config effective, origine des données, validation",
-          "status": "done",
-          "updated": "2026-10-21",
-          "note": "Vue Configuration : config effective lecture seule, validation JSON Schema avec clé fautive et origines déclarée/détectée/mesurée.",
-          "history": [
-            {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Vue Configuration : config effective, validation JSON Schema et origine des données."
-            },
-            {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "Vue Configuration : config effective lecture seule, validation JSON Schema avec clé fautive et origines déclarée/détectée/mesurée."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "7.6",
-          "lot": "L7",
-          "title": "Pagination serveur",
-          "text": "Pagination serveur (`limit`/`offset`/`total`, 50 par défaut) et dégradation gracieuse au-delà des volumes cibles",
-          "status": "done",
-          "updated": "2026-10-21",
-          "note": "Pagination serveur générique 50/200, métadonnées total/offset/has_more, 400 explicites, chargement incrémental des features.",
-          "history": [
-            {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Pagination serveur 50/200 et dégradation gracieuse des listes."
-            },
-            {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "Pagination serveur générique 50/200, métadonnées total/offset/has_more, 400 explicites, chargement incrémental des features."
-            }
-          ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
-          "escalated": false,
-          "ready_to_commit": false,
-          "commit_message": null,
-          "files": [],
-          "acceptance": null,
-          "tests": null
-        },
-        {
-          "id": "7.7",
-          "lot": "L7",
-          "title": "Vue Déploiements",
-          "text": "Vue Déploiements : dev/préprod/prod, historique, DORA, checklist go/no-go, rollback",
-          "status": "done",
-          "updated": "2026-10-21",
-          "note": "Vue Déploiements : dev/préprod/prod, historique paginé, DORA, rollbacks et checklist go/no-go avec preuves.",
-          "history": [
-            {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Vue Déploiements : environnements, historique, DORA, checklist go/no-go et rollback."
-            },
-            {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "Vue Déploiements : dev/préprod/prod, historique paginé, DORA, rollbacks et checklist go/no-go avec preuves."
-            }
-          ],
+          "updated": "2026-10-11",
+          "note": "Corrigé par OpenCode (deepseek) puis vérifié par Claude Code : 29 tests OK ; premier lancement sur la fixture → couverture 85 %, 3 vulnérabilités (2 bloquantes), historique à 1 point sans doublon, schéma découvert ; rendu contrôlé en capture.",
+          "history": [],
           "executor": null,
           "reviewer": null,
           "review_iteration": null,
@@ -2619,26 +1298,21 @@
         {
           "id": "8.1",
           "lot": "L8",
-          "title": "Audit d'accessibilité RGAA 4.1 AA / WCAG 2.2 AA sur les 12 vues",
-          "text": "Audit d'accessibilité RGAA 4.1 AA / WCAG 2.2 AA sur les 12 vues (clavier, contraste, équivalents textuels, `caption`, `prefers-reduced-motion`)",
+          "title": "État de référence dans docs/suivi/state.json",
+          "text": "État de référence dans `docs/suivi/state.json` (format partagé avec `suivi-projet`) ; le HTML devient un rendu généré",
           "status": "done",
-          "updated": "2026-10-21",
-          "note": "Audit accessibilité des 12 vues, ajout des vues Gates/Revue/Équipe/Processus, lien d'évitement, focus, captions, aria-live et prefers-reduced-motion.",
+          "updated": "2026-10-11",
+          "note": "Corrigé par OpenCode puis vérifié par Claude Code : état dans <code>docs/suivi/state.json<\/code> (schéma commun avec suivi-projet) ; 31 tests suivi-taches et 33 suivi-projet OK.",
           "history": [
             {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Audit accessibilité RGAA/WCAG des 12 vues, avec les vues Gates, Revue, Équipe et Processus manquantes."
-            },
-            {
-              "date": "2026-10-21",
+              "date": "2026-10-11",
               "status": "done",
-              "note": "Audit accessibilité des 12 vues, ajout des vues Gates/Revue/Équipe/Processus, lien d'évitement, focus, captions, aria-live et prefers-reduced-motion."
+              "note": "Corrigé par OpenCode puis vérifié par Claude Code : état dans <code>docs/suivi/state.json<\/code> (schéma commun avec suivi-projet) ; 31 tests suivi-taches et 33 suivi-projet OK."
             }
           ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
+          "executor": "opencode",
+          "reviewer": "claude",
+          "review_iteration": 2,
           "escalated": false,
           "ready_to_commit": false,
           "commit_message": null,
@@ -2649,26 +1323,21 @@
         {
           "id": "8.2",
           "lot": "L8",
-          "title": "Tests de performance",
-          "text": "Tests de performance : vue d'ensemble < 1,5 s, multi-dépôts < 2 s, listes < 500 ms, ingestion 10 k commits < 60 s, démarrage < 2 s, mémoire < 512 Mo",
+          "title": "Scripts track*.py qui écrivent l'état JSON puis régénèrent le HTML ; migration depuis un…",
+          "text": "Scripts `track*.py` qui écrivent l'état JSON puis régénèrent le HTML ; migration depuis un suivi HTML existant",
           "status": "done",
-          "updated": "2026-10-21",
-          "note": "Tests de performance reproductibles : vues, multi-dépôts, listes, démarrage et mémoire ; cibles CI documentées.",
+          "updated": "2026-10-11",
+          "note": "Migration du vrai suivi : 30 tâches (25 terminées, 5 en cours), objectif, 3 sources et textes complets conservés ; écriture atomique.",
           "history": [
             {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Tests de performance des vues, des listes, du démarrage et de la mémoire."
-            },
-            {
-              "date": "2026-10-21",
+              "date": "2026-10-11",
               "status": "done",
-              "note": "Tests de performance reproductibles : vues, multi-dépôts, listes, démarrage et mémoire ; cibles CI documentées."
+              "note": "Migration du vrai suivi : 30 tâches (25 terminées, 5 en cours), objectif, 3 sources et textes complets conservés ; écriture atomique."
             }
           ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
+          "executor": "opencode",
+          "reviewer": "claude",
+          "review_iteration": 2,
           "escalated": false,
           "ready_to_commit": false,
           "commit_message": null,
@@ -2679,26 +1348,21 @@
         {
           "id": "8.3",
           "lot": "L8",
-          "title": "Packaging uv/pipx, build frontend embarqué, commande unique sdlc-console",
-          "text": "Packaging `uv`/`pipx`, build frontend embarqué, commande unique `sdlc-console`",
+          "title": "Rôles par tâche",
+          "text": "Rôles par tâche : exécutant, relecteur (≠ auteur), itération de revue, escalade, « prêt à commiter » avec message proposé",
           "status": "done",
-          "updated": "2026-10-21",
-          "note": "Packaging avec frontend embarqué, script de build, service statique et commande unique sdlc-console.",
+          "updated": "2026-10-11",
+          "note": "Rôles, itération, escalade et « prêt à commiter » enregistrés et affichés ; relecteur = exécutant refusé (testé).",
           "history": [
             {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Packaging uv/pipx, build frontend embarqué et commande unique sdlc-console."
-            },
-            {
-              "date": "2026-10-21",
+              "date": "2026-10-11",
               "status": "done",
-              "note": "Packaging avec frontend embarqué, script de build, service statique et commande unique sdlc-console."
+              "note": "Rôles, itération, escalade et « prêt à commiter » enregistrés et affichés ; relecteur = exécutant refusé (testé)."
             }
           ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
+          "executor": "opencode",
+          "reviewer": "claude",
+          "review_iteration": 2,
           "escalated": false,
           "ready_to_commit": false,
           "commit_message": null,
@@ -2709,26 +1373,21 @@
         {
           "id": "8.4",
           "lot": "L8",
-          "title": "Sauvegarde/restauration globale vérifiée, âge affiché, procédure testée",
-          "text": "Sauvegarde/restauration globale vérifiée, âge affiché, procédure testée",
+          "title": "Lecteur Markdown dans le suivi",
+          "text": "Lecteur Markdown dans le suivi (proposal, design, tasks, deltas de spec)",
           "status": "done",
-          "updated": "2026-10-21",
-          "note": "Sauvegarde SQLite globale, vérification d'intégrité, restauration testée, âge affiché et commandes CLI/API.",
+          "updated": "2026-10-11",
+          "note": "Lecteur Markdown embarqué (markdown-it, HTML brut désactivé, rendu OpenSpec).",
           "history": [
             {
-              "date": "2026-10-21",
-              "status": "doing",
-              "note": "Sauvegarde/restauration globale vérifiée, âge affiché et procédure testée."
-            },
-            {
-              "date": "2026-10-21",
+              "date": "2026-10-11",
               "status": "done",
-              "note": "Sauvegarde SQLite globale, vérification d'intégrité, restauration testée, âge affiché et commandes CLI/API."
+              "note": "Lecteur Markdown embarqué (markdown-it, HTML brut désactivé, rendu OpenSpec)."
             }
           ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
+          "executor": "opencode",
+          "reviewer": "claude",
+          "review_iteration": 2,
           "escalated": false,
           "ready_to_commit": false,
           "commit_message": null,
@@ -2739,26 +1398,51 @@
         {
           "id": "8.5",
           "lot": "L8",
-          "title": "Purge 12 mois (audit exclu, logs inclus), ancrage et contrôle d'intégrité",
-          "text": "Purge 12 mois (audit exclu, logs inclus), ancrage et contrôle d'intégrité",
+          "title": "Portabilité : chemins .agents/skills/, vérifications lues dans sdlc.config.yaml et…",
+          "text": "Portabilité : chemins `.agents/skills/`, vérifications lues dans `sdlc.config.yaml` et `scripts/ci.sh`, plus de commandes propres à un projet",
           "status": "done",
-          "updated": "2026-10-21",
-          "note": "Purge 12 mois avec sauvegarde récente, audit exclu, purge_busy, ancrage et contrôle d'intégrité ; API et CLI testés.",
+          "updated": "2026-10-11",
+          "note": "SKILL.md portable ; régression corrigée (focus, URL partageable, cartes, export/import) ; vérifié en capture.",
           "history": [
             {
-              "date": "2026-10-21",
+              "date": "2026-10-11",
+              "status": "done",
+              "note": "SKILL.md portable ; régression corrigée (focus, URL partageable, cartes, export/import) ; vérifié en capture."
+            }
+          ],
+          "executor": "opencode",
+          "reviewer": "claude",
+          "review_iteration": 2,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "9.1",
+          "lot": "L9",
+          "title": "Installateur bin/sdlc-install",
+          "text": "Installateur `bin/sdlc-install` : espace `.sdlc/`, manifeste sha256, `--dry-run`, idempotence, conflits de skills signalés",
+          "status": "done",
+          "updated": "2026-10-11",
+          "note": "Vérifié par Claude Code sur un faux projet Django : 168 fichiers sous <code>.sdlc/<\/code> et <code>.agents/skills/<\/code>, 2ᵉ passage sans écriture, <code>--dry-run<\/code> sans écriture ; 20 tests OK.",
+          "history": [
+            {
+              "date": "2026-10-11",
               "status": "doing",
-              "note": "Purge 12 mois avec sauvegarde récente, exclusion de l'audit, gestion purge_busy et ancrage."
+              "note": "Délégué le 2026-10-11 à OpenCode (deepseek), exécution 9A (installateur)."
             },
             {
-              "date": "2026-10-21",
+              "date": "2026-10-11",
               "status": "done",
-              "note": "Purge 12 mois avec sauvegarde récente, audit exclu, purge_busy, ancrage et contrôle d'intégrité ; API et CLI testés."
+              "note": "Vérifié par Claude Code sur un faux projet Django : 168 fichiers sous <code>.sdlc/<\/code> et <code>.agents/skills/<\/code>, 2ᵉ passage sans écriture, <code>--dry-run<\/code> sans écriture ; 20 tests OK."
             }
           ],
-          "executor": null,
-          "reviewer": null,
-          "review_iteration": null,
+          "executor": "opencode",
+          "reviewer": "claude",
+          "review_iteration": 1,
           "escalated": false,
           "ready_to_commit": false,
           "commit_message": null,
@@ -2767,23 +1451,313 @@
           "tests": null
         },
         {
-          "id": "8.6",
-          "lot": "L8",
-          "title": "Jeu de démonstration --demo, documentation, runbook, ADR, guide d'installation et solution WSL2",
-          "text": "Jeu de démonstration `--demo`, documentation, runbook, ADR, guide d'installation et solution WSL2 (mode miroir ou navigateur dans WSL)",
+          "id": "9.2",
+          "lot": "L9",
+          "title": "Fusion non destructive",
+          "text": "Fusion non destructive : blocs délimités dans `AGENTS.md` et `.gitignore`, `@AGENTS.md` dans `CLAUDE.md`, liens `.claude/skills`",
           "status": "done",
-          "updated": "2026-10-21",
-          "note": "Jeu de démonstration idempotent (--demo), guide d'installation uv/pipx, runbook d'exploitation, ADR existants et solution WSL2 (mode miroir ou navigateur dans WSL).",
+          "updated": "2026-10-11",
+          "note": "Bloc délimité en tête d'<code>AGENTS.md<\/code> (règles maison conservées), <code>@AGENTS.md<\/code> ajouté à <code>CLAUDE.md<\/code>, bloc <code>.gitignore<\/code> ; README, <code>templates/<\/code> du projet et CI intacts.",
           "history": [
             {
-              "date": "2026-10-21",
+              "date": "2026-10-11",
               "status": "doing",
-              "note": "Jeu de démonstration --demo, documentation, runbook, ADR et guide d'installation WSL2."
+              "note": "Délégué le 2026-10-11 à OpenCode (deepseek), exécution 9A (installateur)."
             },
             {
-              "date": "2026-10-21",
+              "date": "2026-10-11",
               "status": "done",
-              "note": "Jeu de démonstration idempotent (--demo), guide d'installation uv/pipx, runbook d'exploitation, ADR existants et solution WSL2 (mode miroir ou navigateur dans WSL)."
+              "note": "Bloc délimité en tête d'<code>AGENTS.md<\/code> (règles maison conservées), <code>@AGENTS.md<\/code> ajouté à <code>CLAUDE.md<\/code>, bloc <code>.gitignore<\/code> ; README, <code>templates/<\/code> du projet et CI intacts."
+            }
+          ],
+          "executor": "opencode",
+          "reviewer": "claude",
+          "review_iteration": 1,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "9.3",
+          "lot": "L9",
+          "title": "--upgrade (fichiers non modifiés seulement) et --uninstall",
+          "text": "`--upgrade` (fichiers non modifiés seulement) et `--uninstall`",
+          "status": "done",
+          "updated": "2026-10-11",
+          "note": "<code>--uninstall<\/code> : les 6 fichiers d'origine restaurés à l'identique (empreintes comparées). <code>--upgrade<\/code> couvert par les tests.",
+          "history": [
+            {
+              "date": "2026-10-11",
+              "status": "doing",
+              "note": "Délégué le 2026-10-11 à OpenCode (deepseek), exécution 9A (installateur)."
+            },
+            {
+              "date": "2026-10-11",
+              "status": "done",
+              "note": "<code>--uninstall<\/code> : les 6 fichiers d'origine restaurés à l'identique (empreintes comparées). <code>--upgrade<\/code> couvert par les tests."
+            }
+          ],
+          "executor": "opencode",
+          "reviewer": "claude",
+          "review_iteration": 1,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "9.4",
+          "lot": "L9",
+          "title": "Section paths et liens .sdlc/ dans le dépôt du framework ; plus aucune référence en dur à…",
+          "text": "Section `paths` et liens `.sdlc/` dans le dépôt du framework ; plus aucune référence en dur à `templates/` ni `docs/conception/`",
+          "status": "done",
+          "updated": "2026-10-11",
+          "note": "Vérifié par Claude Code : liens <code>.sdlc/templates<\/code> et <code>.sdlc/workflow-sdlc.md<\/code>, plus aucune référence en dur à <code>templates/<\/code> ni <code>docs/conception/<\/code> ; scripts lisent <code>paths<\/code>.",
+          "history": [
+            {
+              "date": "2026-10-11",
+              "status": "doing",
+              "note": "Délégué le 2026-10-11 à OpenCode (deepseek), exécution 9B (chemins et parcours existant)."
+            },
+            {
+              "date": "2026-10-11",
+              "status": "doing",
+              "note": "Délégué le 2026-10-11 à OpenCode (deepseek), exécution 9B (chemins, parcours existant, correctifs suivi-taches)."
+            },
+            {
+              "date": "2026-10-11",
+              "status": "done",
+              "note": "Vérifié par Claude Code : liens <code>.sdlc/templates<\/code> et <code>.sdlc/workflow-sdlc.md<\/code>, plus aucune référence en dur à <code>templates/<\/code> ni <code>docs/conception/<\/code> ; scripts lisent <code>paths<\/code>."
+            }
+          ],
+          "executor": "opencode",
+          "reviewer": "claude",
+          "review_iteration": 1,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "9.5",
+          "lot": "L9",
+          "title": "sdlc-init et etat-des-lieux",
+          "text": "`sdlc-init` et `etat-des-lieux` : parcours projet existant (pré-remplissage, `openspec init`, specs de référence de l'existant)",
+          "status": "done",
+          "updated": "2026-10-11",
+          "note": "<code>detect.sh<\/code> sort les commandes test/lint/couverture et <code>SDLC_*_CMD<\/code> (3 tests) ; <code>sdlc-init<\/code> et <code>etat-des-lieux<\/code> : parcours projet existant.",
+          "history": [
+            {
+              "date": "2026-10-11",
+              "status": "doing",
+              "note": "Délégué le 2026-10-11 à OpenCode (deepseek), exécution 9B (chemins et parcours existant)."
+            },
+            {
+              "date": "2026-10-11",
+              "status": "doing",
+              "note": "Délégué le 2026-10-11 à OpenCode (deepseek), exécution 9B (chemins, parcours existant, correctifs suivi-taches)."
+            },
+            {
+              "date": "2026-10-11",
+              "status": "done",
+              "note": "<code>detect.sh<\/code> sort les commandes test/lint/couverture et <code>SDLC_*_CMD<\/code> (3 tests) ; <code>sdlc-init<\/code> et <code>etat-des-lieux<\/code> : parcours projet existant."
+            }
+          ],
+          "executor": "opencode",
+          "reviewer": "claude",
+          "review_iteration": 1,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "9.6",
+          "lot": "L9",
+          "title": "ci-setup : ci.mode integrate | replace | none et réutilisation des commandes existantes",
+          "text": "`ci-setup` : `ci.mode` integrate | replace | none et réutilisation des commandes existantes",
+          "status": "done",
+          "updated": "2026-10-11",
+          "note": "<code>ci.mode<\/code> integrate | replace | none ; extrait <code>integrate.md<\/code> par outil de CI.",
+          "history": [
+            {
+              "date": "2026-10-11",
+              "status": "doing",
+              "note": "Délégué le 2026-10-11 à OpenCode (deepseek), exécution 9B (chemins et parcours existant)."
+            },
+            {
+              "date": "2026-10-11",
+              "status": "doing",
+              "note": "Délégué le 2026-10-11 à OpenCode (deepseek), exécution 9B (chemins, parcours existant, correctifs suivi-taches)."
+            },
+            {
+              "date": "2026-10-11",
+              "status": "done",
+              "note": "<code>ci.mode<\/code> integrate | replace | none ; extrait <code>integrate.md<\/code> par outil de CI."
+            }
+          ],
+          "executor": "opencode",
+          "reviewer": "claude",
+          "review_iteration": 1,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "9.7",
+          "lot": "L9",
+          "title": "Tests de bout en bout sur projets existants simulés",
+          "text": "Tests de bout en bout sur projets existants simulés (Django avec `templates/`, Node avec GitHub Actions et OpenSpec)",
+          "status": "done",
+          "updated": "2026-10-11",
+          "note": "24 tests de bout en bout (Django et Node : dry-run, installation, detect, config, adaptateurs, ADR dans <code>paths.adr<\/code>, ci.sh, suivis, réinstallation, upgrade, désinstallation). Suites relancées par Claude Code : 147 tests, 0 échec, 0 ignoré. Limites : CLAUDE.md existant sans les spécificités Claude ; adaptateurs non retirés par --uninstall.",
+          "history": [
+            {
+              "date": "2026-10-11",
+              "status": "todo",
+              "note": "Après 9A et 9B."
+            },
+            {
+              "date": "2026-10-11",
+              "status": "doing",
+              "note": "Délégué le 2026-10-11 à OpenCode (deepseek) : tests de bout en bout automatisés (Django, Node) + test ignoré de suivi-taches à remettre sur une fixture."
+            },
+            {
+              "date": "2026-10-11",
+              "status": "done",
+              "note": "24 tests de bout en bout (Django et Node : dry-run, installation, detect, config, adaptateurs, ADR dans <code>paths.adr<\/code>, ci.sh, suivis, réinstallation, upgrade, désinstallation). Suites relancées par Claude Code : 147 tests, 0 échec, 0 ignoré. Limites : CLAUDE.md existant sans les spécificités Claude ; adaptateurs non retirés par --uninstall."
+            }
+          ],
+          "executor": "opencode",
+          "reviewer": "claude",
+          "review_iteration": 1,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "10.1",
+          "lot": "L10",
+          "title": "CLAUDE.md existant",
+          "text": "`CLAUDE.md` existant : bloc délimité `sdlc-claude` avec les consignes propres à Claude Code, inséré après `@AGENTS.md`, idempotent",
+          "status": "done",
+          "updated": "2026-10-11",
+          "note": "Vérifié par Claude Code : bloc <code>sdlc-claude<\/code> inséré après <code>@AGENTS.md<\/code>, contenu maison conservé, 2ᵉ passage : 0 écriture.",
+          "history": [
+            {
+              "date": "2026-10-11",
+              "status": "doing",
+              "note": "Délégué le 2026-10-11 à OpenCode (deepseek) ; spec § 13.2 complétée par Claude Code."
+            },
+            {
+              "date": "2026-10-11",
+              "status": "done",
+              "note": "Vérifié par Claude Code : bloc <code>sdlc-claude<\/code> inséré après <code>@AGENTS.md<\/code>, contenu maison conservé, 2ᵉ passage : 0 écriture."
+            }
+          ],
+          "executor": "opencode",
+          "reviewer": "claude",
+          "review_iteration": 1,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "10.2",
+          "lot": "L10",
+          "title": "Adaptateurs générés inscrits dans .sdlc/manifest.json",
+          "text": "Adaptateurs générés inscrits dans `.sdlc/manifest.json` (fichiers créés et entrées ajoutées aux fichiers fusionnés)",
+          "status": "done",
+          "updated": "2026-10-11",
+          "note": "Section <code>adapters<\/code> du manifeste : fichiers créés (sha256) et entrées ajoutées aux fichiers fusionnés ; permissions maison conservées dans <code>settings.json<\/code>.",
+          "history": [
+            {
+              "date": "2026-10-11",
+              "status": "doing",
+              "note": "Délégué le 2026-10-11 à OpenCode (deepseek) ; spec § 13.2 complétée par Claude Code."
+            },
+            {
+              "date": "2026-10-11",
+              "status": "done",
+              "note": "Section <code>adapters<\/code> du manifeste : fichiers créés (sha256) et entrées ajoutées aux fichiers fusionnés ; permissions maison conservées dans <code>settings.json<\/code>."
+            }
+          ],
+          "executor": "opencode",
+          "reviewer": "claude",
+          "review_iteration": 1,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "10.3",
+          "lot": "L10",
+          "title": "--uninstall retire aussi les adaptateurs non modifiés, les entrées ajoutées, le bloc…",
+          "text": "`--uninstall` retire aussi les adaptateurs non modifiés, les entrées ajoutées, le bloc Claude et les dossiers vides ; tests d'installation et de bout en bout étendus",
+          "status": "done",
+          "updated": "2026-10-11",
+          "note": "<code>--uninstall<\/code> : <code>CLAUDE.md<\/code> et <code>settings.json<\/code> maison restaurés à l'identique (empreintes comparées), plus aucun fichier du framework. 162 tests OK sur 7 suites, 0 ignoré. Limite : fichier fusionné restauré au format JSON canonique (indentation 2).",
+          "history": [
+            {
+              "date": "2026-10-11",
+              "status": "doing",
+              "note": "Délégué le 2026-10-11 à OpenCode (deepseek) ; spec § 13.2 complétée par Claude Code."
+            },
+            {
+              "date": "2026-10-11",
+              "status": "done",
+              "note": "<code>--uninstall<\/code> : <code>CLAUDE.md<\/code> et <code>settings.json<\/code> maison restaurés à l'identique (empreintes comparées), plus aucun fichier du framework. 162 tests OK sur 7 suites, 0 ignoré. Limite : fichier fusionné restauré au format JSON canonique (indentation 2)."
+            }
+          ],
+          "executor": "opencode",
+          "reviewer": "claude",
+          "review_iteration": 1,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "11.1",
+          "lot": "L11",
+          "title": "Copier le plugin dans l'adaptateur OpenCode",
+          "text": "Copier le plugin dans l'adaptateur OpenCode",
+          "status": "done",
+          "updated": "2026-10-20",
+          "note": "Copie rafraîchie le 2026-10-20 : version 0.2.1 (25 fichiers) avec garde d'isolation, timeouts, sdlc_doctor, baseline et CHANGELOG ; package-lock inclus pour que npm ci fonctionne chez le projet cible ; GUIDE.md conservé. En attente de relecture indépendante.",
+          "history": [
+            {
+              "date": "2026-10-19",
+              "status": "doing",
+              "note": "Copie réalisée : 19 fichiers sous templates/adapters/opencode/plugins/ai-sdlc-tracker/ (source + package.json + .gitignore + GUIDE.md), sans tests/ ni node_modules/ ; GUIDE.md documente la limite state.json ; en attente de relecture indépendante (règle AGENTS.md §6)."
+            },
+            {
+              "date": "2026-10-20",
+              "status": "doing",
+              "note": "Copie rafraîchie le 2026-10-20 : version 0.2.1 (25 fichiers) avec garde d'isolation, timeouts, sdlc_doctor, baseline et CHANGELOG ; package-lock inclus pour que npm ci fonctionne chez le projet cible ; GUIDE.md conservé. En attente de relecture indépendante."
             }
           ],
           "executor": null,
@@ -2797,18 +1771,18 @@
           "tests": null
         },
         {
-          "id": "8.7",
-          "lot": "L8",
-          "title": "Recette complète, matrice de scénarios et rapport de recette",
-          "text": "Recette complète, matrice de scénarios et rapport de recette",
+          "id": "11.2",
+          "lot": "L11",
+          "title": "Distribuer le plugin",
+          "text": "Distribuer le plugin : copie récursive des sous-dossiers d'adaptateur",
           "status": "done",
-          "updated": "2026-10-21",
-          "note": "Recette complète générée depuis la traçabilité : 57 exigences, 99 scénarios, 139 références, 347 tests Python et 26 tests Vitest verts.",
+          "updated": "2026-10-19",
+          "note": "Exercice réel : projet vide + sdlc.config.yaml avec opencode activé → render_adapters.py crée les 19 fichiers du plugin et les inscrit dans .sdlc/manifest.json ; 28 tests d'installation passent (dont le nouveau) ; en attente de relecture indépendante.",
           "history": [
             {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "Recette complète générée depuis la traçabilité : 57 exigences, 99 scénarios, 139 références, 347 tests Python et 26 tests Vitest verts."
+              "date": "2026-10-19",
+              "status": "doing",
+              "note": "Exercice réel : projet vide + sdlc.config.yaml avec opencode activé → render_adapters.py crée les 19 fichiers du plugin et les inscrit dans .sdlc/manifest.json ; 28 tests d'installation passent (dont le nouveau) ; en attente de relecture indépendante."
             }
           ],
           "executor": null,
@@ -2822,20 +1796,456 @@
           "tests": null
         },
         {
-          "id": "8.8",
-          "lot": "L8",
-          "title": "Câbler scripts/ci.sh pour apps/console",
-          "text": "Câbler `scripts/ci.sh` pour `apps/console` : lint, typecheck, tests, couverture ≥ 80 %, SAST, dépendances, secrets, build",
+          "id": "11.3",
+          "lot": "L11",
+          "title": "Documenter l'adaptateur et la limite du plugin",
+          "text": "Documenter l'adaptateur et la limite du plugin",
           "status": "done",
-          "updated": "2026-10-21",
-          "note": "scripts/ci.sh câblé : Ruff, mypy, tests Python/Vitest, couverture 87 % ≥ 80 %, Bandit, pip-audit, npm audit, gitleaks, build frontend et roue Python ; 8 contrôles verts.",
+          "updated": "2026-10-19",
+          "note": "README de l'adaptateur : ligne de destination plugins/ai-sdlc-tracker/** ajoutée + encadré « limite connue » renvoyant au GUIDE (plugin inerte dans un projet du framework tant que l'adaptation state.json n'est pas faite) ; relecture indépendante à faire.",
           "history": [
             {
-              "date": "2026-10-21",
-              "status": "done",
-              "note": "scripts/ci.sh câblé : Ruff, mypy, tests Python/Vitest, couverture 87 % ≥ 80 %, Bandit, pip-audit, npm audit, gitleaks, build frontend et roue Python ; 8 contrôles verts."
+              "date": "2026-10-19",
+              "status": "doing",
+              "note": "README de l'adaptateur : ligne de destination plugins/ai-sdlc-tracker/** ajoutée + encadré « limite connue » renvoyant au GUIDE (plugin inerte dans un projet du framework tant que l'adaptation state.json n'est pas faite) ; relecture indépendante à faire."
             }
           ],
+          "executor": null,
+          "reviewer": null,
+          "review_iteration": null,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "11.4",
+          "lot": "L11",
+          "title": "Adapter le plugin au modèle d'état du framework",
+          "text": "Adapter le plugin au modèle d'état du framework (`docs/suivi/state.json`)",
+          "status": "done",
+          "updated": "",
+          "note": "",
+          "history": [],
+          "executor": null,
+          "reviewer": null,
+          "review_iteration": null,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "11.5",
+          "lot": "L11",
+          "title": "Faire du gabarit le foyer unique",
+          "text": "Faire du gabarit le foyer unique (tests, CI, fixtures autonomes)",
+          "status": "done",
+          "updated": "2026-10-20",
+          "note": "Fait : tests (77) et typecheck déplacés dans le gabarit avec fixtures autonomes ; CI dans le framework ; render_adapters exclut tests/ ; engagement : doctor lit son propre package.json. En attente de relecture indépendante.",
+          "history": [
+            {
+              "date": "2026-10-20",
+              "status": "doing",
+              "note": "Fait : tests (77) et typecheck déplacés dans le gabarit avec fixtures autonomes ; CI dans le framework ; render_adapters exclut tests/ ; engagement : doctor lit son propre package.json. En attente de relecture indépendante."
+            }
+          ],
+          "executor": null,
+          "reviewer": null,
+          "review_iteration": null,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "11.6",
+          "lot": "L11",
+          "title": "Contrôler la dérive gabarit → installation",
+          "text": "Contrôler la dérive gabarit → installation",
+          "status": "done",
+          "updated": "2026-10-20",
+          "note": "Fait : bin/plugin-sync-check (24 fichiers, ignore node_modules/tests/README/GUIDE) ; a détecté doctor.ts divergent avant resynchronisation ; installation d'engagements allégée (sans tests/ ni CI). En attente de relecture indépendante.",
+          "history": [
+            {
+              "date": "2026-10-20",
+              "status": "doing",
+              "note": "Fait : bin/plugin-sync-check (24 fichiers, ignore node_modules/tests/README/GUIDE) ; a détecté doctor.ts divergent avant resynchronisation ; installation d'engagements allégée (sans tests/ ni CI). En attente de relecture indépendante."
+            }
+          ],
+          "executor": null,
+          "reviewer": null,
+          "review_iteration": null,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        }
+      ],
+      "recette": null,
+      "version": null,
+      "delivered": null,
+      "blocked": 0
+    },
+    {
+      "id": "egm-artifact-bridge-v1",
+      "name": "Egm artifact bridge v1",
+      "color": "#0f4c81",
+      "change": "egm-artifact-bridge-v1",
+      "objective": null,
+      "tasks_file": "openspec/changes/egm-artifact-bridge-v1/tasks.md",
+      "sources": {},
+      "phases": [],
+      "lots": [
+        {
+          "id": "L1",
+          "name": "Tâches"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "1.1",
+          "lot": "L1",
+          "title": "Créer templates/docs/design.md avec les six sections et les consignes du design ; plan…",
+          "text": "Créer `templates/docs/design.md` avec les six sections et les consignes du design ; plan détaillé et titre EGM conditionnels.",
+          "status": "done",
+          "updated": "",
+          "note": "",
+          "history": [],
+          "executor": null,
+          "reviewer": null,
+          "review_iteration": null,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "1.2",
+          "lot": "L1",
+          "title": "Mettre à jour .agents/skills/spec-review/SKILL.md pour accepter un preset et une liste…",
+          "text": "Mettre à jour `.agents/skills/spec-review/SKILL.md` pour accepter un preset et une liste explicite de chemins EGM ; préciser les états et le cas sans EGM.",
+          "status": "done",
+          "updated": "",
+          "note": "",
+          "history": [],
+          "executor": null,
+          "reviewer": null,
+          "review_iteration": null,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "1.3",
+          "lot": "L1",
+          "title": "Mettre à jour .agents/skills/spec-review/references/grille-contestation.md",
+          "text": "Mettre à jour `.agents/skills/spec-review/references/grille-contestation.md` : conserver les neuf rubriques, ajouter le bloc de références EGM prévu au design.",
+          "status": "done",
+          "updated": "",
+          "note": "",
+          "history": [],
+          "executor": null,
+          "reviewer": null,
+          "review_iteration": null,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "1.4",
+          "lot": "L1",
+          "title": "Mettre à jour docs/conception/workflow-sdlc.md",
+          "text": "Mettre à jour `docs/conception/workflow-sdlc.md` (étape 3) : invocation native séparée, message ordinaire, consentement modèle, sorties, complétude et gate humain.",
+          "status": "done",
+          "updated": "",
+          "note": "",
+          "history": [],
+          "executor": null,
+          "reviewer": null,
+          "review_iteration": null,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "1.5",
+          "lot": "L1",
+          "title": "Relire les fichiers source et de release listés dans le périmètre du design ; aucun…",
+          "text": "Relire les fichiers source et de release listés dans le périmètre du design ; aucun fichier supplémentaire ne peut être modifié sans nouveau change.",
+          "status": "done",
+          "updated": "",
+          "note": "",
+          "history": [],
+          "executor": null,
+          "reviewer": null,
+          "review_iteration": null,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "1.6",
+          "lot": "L1",
+          "title": "Documenter dans spec-review/SKILL.md et la grille l’empreinte SHA-256 du design.md et de…",
+          "text": "Documenter dans `spec-review/SKILL.md` et la grille l’empreinte SHA-256 du `design.md` et de la liste fournie du `GoldfishContext`, la re-vérification avant `spec_freeze`, `review/<run>/egm-run.md` et la règle de remédiation.",
+          "status": "done",
+          "updated": "",
+          "note": "",
+          "history": [],
+          "executor": null,
+          "reviewer": null,
+          "review_iteration": null,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "1.7",
+          "lot": "L1",
+          "title": "Documenter le registre des constats Severity: Blocker exigé par le gate et la…",
+          "text": "Documenter le registre des constats `Severity: Blocker` exigé par le gate et la confirmation par le responsable du gate.",
+          "status": "done",
+          "updated": "",
+          "note": "",
+          "history": [],
+          "executor": null,
+          "reviewer": null,
+          "review_iteration": null,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "1.8",
+          "lot": "L1",
+          "title": "Inscrire l’exception au titre anglais dans workflow-sdlc.md §2 principe 9 et le renvoi…",
+          "text": "Inscrire l’exception au titre anglais dans `workflow-sdlc.md` §2 principe 9 et le renvoi `paths.templates` en §13.3.",
+          "status": "done",
+          "updated": "",
+          "note": "",
+          "history": [],
+          "executor": null,
+          "reviewer": null,
+          "review_iteration": null,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "1.9",
+          "lot": "L1",
+          "title": "Mettre à jour VERSION, .sdlc/manifest.json et CHANGELOG.md",
+          "text": "Mettre à jour `VERSION`, `.sdlc/manifest.json` et `CHANGELOG.md` (créé s’il n’existe pas). `.sdlc/VERSION` étant recopié à l’installation, ne pas l’éditer à la main. Documenter `--upgrade` et le sort des fichiers modifiés.",
+          "status": "todo",
+          "updated": "",
+          "note": "",
+          "history": [],
+          "executor": null,
+          "reviewer": null,
+          "review_iteration": null,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "2.1",
+          "lot": "L1",
+          "title": "Ajouter à tests/e2e/test_e2e.py une fixture ordonnée des neuf rubriques et les assertions…",
+          "text": "Ajouter à `tests/e2e/test_e2e.py` une fixture ordonnée des neuf rubriques et les assertions documentaires du design, dont : un rapport de compréhension réel (libellés en gras, sans `#`) vaut `complet`, un fichier blanc vaut `incomplet`.",
+          "status": "done",
+          "updated": "",
+          "note": "",
+          "history": [],
+          "executor": null,
+          "reviewer": null,
+          "review_iteration": null,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "2.2",
+          "lot": "L1",
+          "title": "Exécuter python3 -m unittest discover -s tests/e2e.",
+          "text": "Exécuter `python3 -m unittest discover -s tests/e2e`.",
+          "status": "done",
+          "updated": "",
+          "note": "",
+          "history": [],
+          "executor": null,
+          "reviewer": null,
+          "review_iteration": null,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "2.3",
+          "lot": "L1",
+          "title": "Exécuter scripts/ci.sh et corriger tout échec dans le périmètre.",
+          "text": "Exécuter `scripts/ci.sh` et corriger tout échec dans le périmètre.",
+          "status": "done",
+          "updated": "",
+          "note": "",
+          "history": [],
+          "executor": null,
+          "reviewer": null,
+          "review_iteration": null,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "2.4",
+          "lot": "L1",
+          "title": "Sur un change de test non gelé, lancer le pilote EGM avec le candidat OpenCode autorisé ;…",
+          "text": "Sur un change de test non gelé, lancer le pilote EGM avec le candidat OpenCode autorisé ; consigner le résultat et les empreintes avant/après dans `review/r1/egm-pilot.md`.",
+          "status": "done",
+          "updated": "",
+          "note": "",
+          "history": [],
+          "executor": null,
+          "reviewer": null,
+          "review_iteration": null,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "2.5",
+          "lot": "L1",
+          "title": "Exécuter openspec validate egm-artifact-bridge-v1 --strict et vérifier openspec archive…",
+          "text": "Exécuter `openspec validate egm-artifact-bridge-v1 --strict` et vérifier `openspec archive` sur un change de test.",
+          "status": "done",
+          "updated": "",
+          "note": "",
+          "history": [],
+          "executor": null,
+          "reviewer": null,
+          "review_iteration": null,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        }
+      ],
+      "recette": null,
+      "version": null,
+      "delivered": null,
+      "blocked": 0
+    },
+    {
+      "id": "egm-pilot-test",
+      "name": "Egm pilot test",
+      "color": "#1379b0",
+      "change": "egm-pilot-test",
+      "objective": null,
+      "tasks_file": "openspec/changes/egm-pilot-test/tasks.md",
+      "sources": {},
+      "phases": [],
+      "lots": [
+        {
+          "id": "L1",
+          "name": "Tâches"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "1.1",
+          "lot": "L1",
+          "title": "Lancer la session EGM feature_spec sur design.md.",
+          "text": "Lancer la session EGM `feature_spec` sur `design.md`.",
+          "status": "done",
+          "updated": "",
+          "note": "",
+          "history": [],
+          "executor": null,
+          "reviewer": null,
+          "review_iteration": null,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "1.2",
+          "lot": "L1",
+          "title": "Écrire review/r1/egm-run.md avec les empreintes.",
+          "text": "Écrire `review/r1/egm-run.md` avec les empreintes.",
+          "status": "done",
+          "updated": "",
+          "note": "",
+          "history": [],
+          "executor": null,
+          "reviewer": null,
+          "review_iteration": null,
+          "escalated": false,
+          "ready_to_commit": false,
+          "commit_message": null,
+          "files": [],
+          "acceptance": null,
+          "tests": null
+        },
+        {
+          "id": "1.3",
+          "lot": "L1",
+          "title": "Consigner le résultat dans review/r1/egm-pilot.md.",
+          "text": "Consigner le résultat dans `review/r1/egm-pilot.md`.",
+          "status": "done",
+          "updated": "",
+          "note": "",
+          "history": [],
           "executor": null,
           "reviewer": null,
           "review_iteration": null,
@@ -2857,13 +2267,21 @@
   "envs": []
 }</script>
 <script type="application/json" id="docs-data">{
-  "files": {},
-  "embedded_at": "2026-10-27",
+  "files": {
+    "openspec/changes/egm-artifact-bridge-v1/specs/egm-review-bridge/spec.md": {
+      "title": "spec.md",
+      "content": "## ADDED Requirements\n\n### Requirement: Revue EGM facultative et séparée\n\nLe workflow SDLC SHALL permettre à l’auteur d’un change OpenSpec de demander, ou de ne pas demander,\nune revue EGM. Quand elle est demandée, elle MUST être lancée séparément dans l’agent primaire EGM\net sa configuration native. Le SDLC MUST NOT fusionner ses permissions ou ses règles de dispatch\navec l’agent EGM dans cette V1.\n\n#### Scenario: L’auteur demande une revue EGM\n\n- **WHEN** l’auteur fournit un `design.md` et choisit explicitement la revue EGM\n- **THEN** les rapports EGM SHALL être écrits dans\n  `openspec/changes/<id>/review/` avec leurs noms canoniques\n- **AND** `spec-review` SHALL recevoir les chemins des rapports et le preset choisi\n- **AND** le gate `spec_freeze` SHALL rester une décision du responsable humain\n\n#### Scenario: L’auteur ne demande pas de revue EGM\n\n- **WHEN** aucune revue EGM n’est demandée\n- **THEN** le dossier `review/` et la section complémentaire EGM de `review.md` MUST NOT être\n  requis\n- **AND** le parcours actuel de `spec-review` SHALL rester inchangé\n\n### Requirement: Rapports attendus selon le preset\n\nLe parcours SHALL définir les rapports canoniques attendus pour chaque preset pris en charge.\nPour `uninterrupted`, les rapports attendus SHALL être `zoom_out_report.md`,\n`comprehension_report.md`, `critic_report.md`, `intermediate_zoom_out_report.md`,\n`implementation_readiness_report.md` et `consolidated_review_report.md`. Pour `feature_spec`, les\nrapports attendus SHALL être `zoom_out_report.md`, `comprehension_report.md`, `critic_report.md` et\n`intermediate_zoom_out_report.md`.\n\n#### Scenario: Revue EGM complète\n\n- **WHEN** le preset est connu, tous les rapports attendus existent et ne sont pas vides, contiennent\n  un titre Markdown ou une ligne de libellé en gras, et la personne qui a lancé la session EGM confirme la fin des relecteurs requis\n  et consigne ces faits dans `review/<run>/egm-run.md`\n- **THEN** l’état EGM inscrit dans `review.md` SHALL être `complet`\n- **AND** les lectures du `GoldfishContext` sont consignées `non mesuré` et ne conditionnent pas\n  cet état\n\n#### Scenario: Rapport absent ou invalide\n\n- **WHEN** un rapport attendu manque, est vide, ne contient ni titre Markdown ni ligne de libellé en\n  gras (`**…**`), ou l’orchestrateur ne peut confirmer la fin d’un relecteur requis\n- **THEN** l’état EGM inscrit dans `review.md` SHALL être `incomplet`\n- **AND** le chemin et le motif SHALL être indiqués\n- **AND** cette situation MUST NOT être interprétée comme « aucun constat »\n\n### Requirement: Grille SDLC conservée\n\nLa revue EGM SHALL compléter, et ne SHALL NOT remplacer, la grille `spec-review`. `spec-review`\nMUST continuer à examiner ses neuf rubriques et produire son verdict SDLC sans copier ni requalifier\nautomatiquement les constats EGM.\n\n#### Scenario: Références EGM jointes à la revue SDLC\n\n- **WHEN** `spec-review` reçoit l’état et les chemins des rapports EGM\n- **THEN** `review.md` SHALL conserver ses neuf rubriques et ajouter les références complémentaires\n  EGM après celles-ci et avant le verdict\n- **AND** le preset, l’état, les rapports attendus/présents et les rapports manquants ou invalides\n  SHALL être indiqués\n- **AND** le verdict `spec-review` MUST NOT être déduit du verdict EGM\n\n#### Scenario: EGM non exécuté\n\n- **WHEN** l’auteur ne demande pas EGM\n- **THEN** la section complémentaire EGM MUST NOT apparaître dans `review.md`\n- **AND** le verdict et les neuf rubriques de `spec-review` SHALL rester inchangés\n\n### Requirement: Gabarit de design du change\n\n`templates/docs/design.md` SHALL définir six sections en français : « Problème et contexte »,\n« Objectifs et non-objectifs », « Conception proposée », « Interfaces et exigences », « Alternatives\nconsidérées », « Risques, limites et questions ouvertes ». Le périmètre des fichiers SHALL être une\nsous-section de « Conception proposée », jamais une septième section. La section\n`## Detailed Implementation Plan` SHALL être présente uniquement si le design comporte un plan\nd’implémentation. `spec-review` SHALL référencer le gabarit via `paths.templates`.\n\n#### Scenario: Gabarit avec plan d’implémentation\n\n- **WHEN** un design comporte un plan d’implémentation\n- **THEN** le gabarit contient les six sections françaises\n- **AND** la section `## Detailed Implementation Plan` est présente\n- **AND** aucun titre de section supplémentaire n’est ajouté au même niveau\n\n#### Scenario: Gabarit sans plan d’implémentation\n\n- **WHEN** un design ne comporte pas de plan d’implémentation\n- **THEN** le gabarit contient les six sections françaises\n- **AND** la section `## Detailed Implementation Plan` est absente\n\n#### Scenario: Titre de plan non canonique\n\n- **WHEN** un design utilise `## Implementation Plan`, `## Work Breakdown` ou `## Implementation Steps`\n- **THEN** le titre est reconnu comme indice de split par le pré-contrôle\n- **AND** l’absence du titre canonique est signalée à l’auteur\n\n### Requirement: Parcours documenté\n\n`docs/conception/workflow-sdlc.md` SHALL documenter à l’étape 3 : l’invocation EGM native séparée,\nle message ordinaire, le consentement aux appels de modèle, la complétude et le gate humain. Il\nSHALL inscrire l’exception au titre anglais en §2 principe 9 et le renvoi `paths.templates` en\n§13.3.\n\n#### Scenario: Un lecteur trouve l’exception et le renvoi\n\n- **WHEN** un lecteur consulte `workflow-sdlc.md` §2 et §13.3\n- **THEN** il trouve l’exception limitée à `## Detailed Implementation Plan`\n- **AND** il trouve l’obligation de référencer le gabarit via `paths.templates`\n\n### Requirement: Traçabilité de la révision relue\n\n`review/<run>/egm-run.md` SHALL consigner le sha256 de la cible, de chaque fichier de la liste fournie du `GoldfishContext` et de chaque rapport. `review.md` SHALL renvoyer à l’attestation du run de rang le plus élevé ; cette attestation fait foi pour les empreintes. La fraîcheur SHALL être vérifiée par égalité de sha256, sans comparaison de dates : un fichier recopié sans changement de contenu reste frais. Avant\n`spec_freeze`, l’orchestrateur MUST recalculer cette empreinte. Si elle diffère, l’état EGM SHALL\nrepasser à `incomplet` jusqu’à une nouvelle revue.\n\n#### Scenario: Le document change après la revue\n\n- **WHEN** l’empreinte du `design.md` recalculée avant `spec_freeze` diffère de celle consignée\n- **THEN** l’état EGM est `incomplet`\n- **AND** une nouvelle exécution (`r2`) est requise avant de considérer la revue EGM complète\n\n#### Scenario: Un Blocker EGM avant le gate\n\n- **WHEN** un rapport EGM contient un constat bloquant\n- **THEN** `review.md` SHALL le citer comme corrigé ou comme compromis accepté, daté et attribué au\n  responsable du gate, avant `spec_freeze`\n\n### Requirement: Paramètre unique et attestation de session\n\nLa revue SHALL porter sur `design.md`. Le preset SHALL être fixé par `Step`. La détection d’un titre de split est un diagnostic : en cas de\ndésaccord avec `Step`, l’orchestrateur s’arrête avant l’invocation et l’utilisateur tranche. La\npersonne qui lance la session EGM SHALL écrire `review/<run>/egm-run.md` avant de rendre la main,\navec preset, cible, sha256 de la cible, de chaque fichier de la liste fournie du `GoldfishContext` et\nde chaque rapport, horodatage de session et relecteurs terminés ; les lectures sont consignées\n`non mesuré` et les liens ajoutés automatiquement ne sont pas attestés.\n\n#### Scenario: Lien de contexte ajouté automatiquement\n\n- **WHEN** `egm-review` ajoute un lien interne au `GoldfishContext`\n- **THEN** ce lien n’est ni attesté ni haché\n- **AND** il est consigné `non mesuré` et ne conditionne pas `complet`\n\n#### Scenario: Contexte vide\n\n- **WHEN** la liste fournie du `GoldfishContext` est vide\n- **THEN** l’orchestrateur n’envoie pas l’invocation et l’état EGM est `incomplet`\n- **AND** aucun rapport n’est produit\n\n#### Scenario: Lectures\n\n- **WHEN** une session EGM s’est terminée\n- **THEN** les lectures du `GoldfishContext` sont consignées comme `non mesuré` dans `egm-run.md`\n- **AND** elles ne conditionnent pas l’état `complet`\n\n#### Scenario: `Step` contredit le titre du document\n\n- **WHEN** `Step` vaut `feature_spec` et le document contient un titre de split reconnu\n- **THEN** l’orchestrateur s’arrête avant l’invocation et demande à l’utilisateur de trancher\n- **AND** aucun preset n’est déduit en silence\n\n### Requirement: Préconditions d’invocation\n\nAvant l’invocation, l’orchestrateur SHALL vérifier : `Step` vaut `uninterrupted` ou `feature_spec` ;\nla liste fournie du `GoldfishContext` contient au moins une entrée, sous le change ou sous `docs/`,\nsans `.env*`, `*.pem`, `*.key` ni `secrets/` ; le fournisseur extrait de `provider(model_id)`\nappartient à `providers_allowed` ; `confidentiality` ne vaut pas `restreint` ; l’utilisateur a\nautorisé explicitement les appels de modèle. Un échec SHALL empêcher l’invocation et laisser l’état\nEGM `incomplet`, avec le motif consigné.\n\n#### Scenario: `Step` absent ou inconnu\n\n- **WHEN** `Step` est absent ou ne vaut pas `uninterrupted` ou `feature_spec`\n- **THEN** l’orchestrateur n’envoie pas l’invocation\n- **AND** l’état EGM est `incomplet` avec le motif\n\n#### Scenario: Chemin interdit dans le contexte\n\n- **WHEN** une entrée de la liste fournie correspond à `.env*`, `*.pem`, `*.key` ou `secrets/`\n- **THEN** l’invocation est refusée\n- **AND** l’état EGM est `incomplet` avec le chemin et le motif\n\n#### Scenario: Fournisseur hors liste, mode restreint ou consentement absent\n\n- **WHEN** `provider(model_id)` n’appartient pas à `providers_allowed`, ou `confidentiality` vaut\n  `restreint`, ou l’utilisateur n’a pas autorisé les appels de modèle\n- **THEN** l’invocation est refusée\n- **AND** l’état EGM est `incomplet` avec le motif\n\n### Requirement: Traitement des constats bloquants\n\nAvant `spec_freeze`, `review.md` SHALL porter, pour chaque constat de **tous les runs conservés**\ndont une ligne contient à la fois `Severity` et `Blocker`, ou la mention `🔴 Blocker`, le rapport\nd’origine, le run, l’identifiant, le traitement (`corrigé` ou `compromis accepté`), la date et\nl’acceptation du responsable du gate. Un Blocker signalé en `r1` et non réémis en `r2` SHALL rester\ndans le registre. Le gate MUST NOT être prononcé si un Blocker n’a pas de ligne complète. Le\nresponsable du gate SHALL confirmer lui-même cette liste.\n\n#### Scenario: Blocker sans traitement\n\n- **WHEN** un rapport contient un constat dont la sévérité vaut `Blocker` et que `review.md` ne porte\n  pas de ligne complète pour ce constat\n- **THEN** le gate `spec_freeze` ne peut pas être prononcé\n- **AND** l’état EGM est `incomplet`\n\n#### Scenario: Blocker corrigé\n\n- **WHEN** un Blocker est corrigé dans une nouvelle version du document\n- **THEN** une re-revue est requise avant de considérer la revue EGM complète\n- **AND** `review.md` porte la ligne correspondante, datée et acceptée par le responsable du gate\n"
+    },
+    "openspec/changes/egm-pilot-test/specs/egm-pilot-test/spec.md": {
+      "title": "Delta de spec — pilote EGM",
+      "content": "# Delta de spec — pilote EGM\n\n## ADDED Requirements\n\n### Requirement: Journal de pilote\n\nLe pilote SHALL consigner son résultat dans `review/r1/egm-pilot.md`, avec le preset, la durée,\nle coût observé ou `non mesuré`, et les empreintes avant et après la session.\n\n#### Scenario: Pilote complet\n\n- **WHEN** les quatre rapports attendus existent, sont non vides et portent un titre Markdown ou\n  un libellé en gras\n- **THEN** `egm-pilot.md` consigne l'état `complet` avec les empreintes\n\n#### Scenario: Pilote incomplet\n\n- **WHEN** un rapport attendu manque ou est invalide\n- **THEN** `egm-pilot.md` consigne l'état `incomplet`, le chemin et le motif\n"
+    }
+  },
+  "embedded_at": "2026-11-20",
   "warnings": [
-    "openspec/changes/console-sdlc/proposal.md",
-    "openspec/changes/console-sdlc/design.md",
-    "openspec/changes/console-sdlc/tasks.md",
-    "openspec/changes/console-sdlc/review.md"
+    "conception/workflow-sdlc.md",
+    "conception/tasks.md",
+    "workflow-sdlc.png"
   ]
 }</script>
 <script>/*! markdown-it 14.1.0 https://github.com/markdown-it/markdown-it @license MIT */

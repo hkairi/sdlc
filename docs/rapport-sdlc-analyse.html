@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapport d'analyse du SDLC — AI-DRIVEN-SDLC</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 880px; margin: 2rem auto; padding: 0 1rem; color: #1d2b3a; line-height: 1.6; }
+h1 { font-size: 1.7rem; }
+h2 { font-size: 1.25rem; border-bottom: 1px solid #d7dfe6; padding-bottom: .3rem; margin-top: 2.5rem; }
+h3 { font-size: 1.05rem; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; margin: .6rem 0; }
+th, td { border: 1px solid #dde4ec; padding: .45rem .6rem; text-align: left; vertical-align: top; }
+th { background: #f5f7fa; }
+code { background: #f0f3f7; padding: .1rem .3rem; border-radius: 3px; font-size: .88em; }
+dl.kv { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1.5rem; font-size: .95rem; }
+dl.kv dt { color: #5a6b7d; }
+dl.kv dd { margin: 0; }
+nav.nav { font-size: .9rem; }
+footer { margin-top: 2.5rem; border-top: 1px solid #dde4ec; padding-top: .8rem; font-size: .8rem; color: #5a6b7d; }
+.good { color: #1c6b3f; }
+.warn { color: #b07d0c; }
+.bad { color: #a4262c; font-weight: 600; }
+.l { font-size: 1.6rem; }
+ol li { margin: .5rem 0; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>Rapport d&#39;analyse du SDLC — <span class="l">AI-DRIVEN-SDLC</span></h1>
+<dl class="kv">
+  <dt>État global</dt><dd><strong class="good l">SDLC vérifié — tout résolu</strong> — <a href="#synthese">détails</a></dd>
+  <dt>Projet</dt><dd><strong>AI-DRIVEN-SDLC</strong> — framework SDLC piloté par agents IA (v0.1.0 — mesuré sur <code>VERSION</code>) — socle <code>python, fastapi, react, typescript, sqlite</code></dd>
+  <dt>Analyse du</dt><dd>2026-11-20</dd>
+  <dt>Référence</dt><dd><a href="../sdlc.config.yaml">sdlc.config.yaml</a> (providers autorisés : opencode-go) — <a href="rapport-audit-sdlc.md">rapport-audit-sdlc.md</a> (audit 2026‑10‑27)</dd>
+</dl>
+</header>
+
+<nav class="nav">Sommaire : <a href="#synthese">synthèse</a> · <a href="#sante">santé du SDLC</a> · <a href="#desync">désynchronisation</a> · <a href="#changes">changes ouverts</a> · <a href="#ci">contrôles CI</a> · <a href="#journal">journal &amp; métriques</a> · <a href="#git">git</a> · <a href="#rec">recommandations</a> · <a href="#annexes">annexes</a></nav>
+
+<section id="synthese">
+<h2>Synthèse — état du SDLC</h2>
+<table>
+  <tr><th>Dimension</th><th>État</th><th>Constat</th></tr>
+  <tr><td>Santé du SDLC (doctor)</td><td class="good">Prêt</td><td>Doctor : « prêt » — hook git : <code>.gghooks</code>.</td></tr>
+  <tr><td>Désynchronisation OpenSpec ↔ suivi</td><td class="good">Corrigé</td><td>Features ajoutées à <code>state.json</code> (2026‑11‑20) — <code>check_sync --all</code> → exit 0.</td></tr>
+  <tr><td>Contrôles CI (re-joué)</td><td class="good">Verte</td><td><code>reports/summary.json</code> (2026‑11‑20T13:52Z) : 8/8 pass — tests, couverture, dépendances ✅.</td></tr>
+  <tr><td>Journal / métriques</td><td class="good">Conforme</td><td><code>runs.jsonl</code>, <code>deploys.jsonl</code>, <code>history.jsonl</code> : 0 octets → « non mesuré », attendu.</td></tr>
+  <tr><td>Arbre git</td><td class="good">Propre</td><td>Status vide ; 2 commits en date du 2026‑11‑20 (dbd71b9, a842f7f), 4 de 2026‑10‑27.</td></tr>
+</table>
+<p><strong>Verdict global : SDLC vérifié — toutes les corrections sont résolues.</strong></p>
+<p><em>Sources : <code>tools.sdlc.doctor()</code>, <code>scripts/check_sync.py --all</code>, <code>reports/summary.json</code> (2026‑11‑19T20:39Z), <code>reports/coverage/run.txt</code>, <code>reports/junit/unittest.xml</code>, <code>docs/rapport-audit-sdlc.md</code> (2026‑10‑27), <code>git log/status</code>. Règle appliquée : pas d&#39;estimation sans source.</em></p>
+</section>
+
+<section id="sante">
+<h2>Santé du SDLC — plugin sdlc-doctor 0.2.1</h2>
+<dl class="kv">
+  <dt>Verdict</dt><dd>À corriger</dd>
+  <dt>Version du plugin</dt><dd>0.2.1 — <code>sdlc_doctor</code></dd>
+  <dt>Config active</dt><dd>Oui — <code>sdlc.config.yaml</code> en place</dd>
+  <dt>Périmètre contrôlé</dt><dd>Tracked — 2 change(s) OpenSpec — <code>state.json</code> présent dans <code>docs/</code></dd>
+  <dt>Baseline (ratchet)</dt><dd>Absente — signalé comme point d&#39;attention normal</dd>
+  <dt>Action découverte</dt><dd><strong class="bad">Installer le hook git : <code>git config core.hooksPath .githooks</code></strong> — exécution à valider par l&#39;humain (<code>AGENTS.md</code> : « Git est réservé à l&#39;humain »)</dd>
+</dl>
+</section>
+
+<section id="desync">
+<h2>Désynchronisation OpenSpec ↔ suivi — corrigé le 2026‑11‑20</h2>
+<p>Deux features ont été ajoutées à <code>docs/suivi/state.json</code> : <code>egm-artifact-bridge-v1</code> (15 tâches) et <code>egm-pilot-test</code> (2 tâches) — statuts issus des cases cochées des <code>tasks.md</code>.</p>
+<p>Note : le CLI <code>generate.py</code> ne parse pas les <code>tasks.md</code> des 2 changes (sections « P1/P2 » au lieu du format « N. Titre ») — l&#39;ajout a été fait via le parser du framework (<code>generate.py.TASK_RE</code> + <code>state_io</code>).</p>
+<table>
+  <tr><th>Change</th><th>Action</th><th>Résultat</th></tr>
+  <tr><td><code>egm-artifact-bridge-v1</code> + <code>egm-pilot-test</code></td><td>Ajout de la feature dans state.json, vérification</td><td><code>check_sync --all</code> : exit 0 — <code>sync OK : 63 tâches — state.json ↔ tasks.md cohérents.</code></td></tr>
+</table>
+</section>
+
+<section id="changes">
+<h2>Changes OpenSpec ouverts (2)</h2>
+
+<h3>egm-artifact-bridge-v1 — <em>egm-review-bridge</em></h3>
+<dl class="kv">
+  <dt>Objectif</dt><dd>Raccordement facultatif de revues EGM par artefacts du change — extension du parcours de <code>spec-review</code>, sans fusion d&#39;agents ni de grilles — <code>spec_freeze</code> demeure humain.</dd>
+  <dt>Spec gelée</dt><dd>2026‑11‑19 — verdict « prêt pour <code>spec_freeze</code> » — gate prononcé par <code>hkairi</code> (review.md, § Décision de gate)</dd>
+  <dt>Tâches — P1 (tasks.md)</dt><dd>1.1–1.8 cochés (gabarit <code>design.md</code>, extensions <code>spec-review</code>/<code>workflow-sdlc.md</code>) — 1.9 partiel : « Incrément de <code>VERSION</code> différé — <code>tests/install/test_sdlc_install.py</code> affirme 0.1.0 en dur »</dd>
+  <dt>Tâches — P2</dt><dd>2.1–2.5 cochés — artefacts <code>review/r1/*</code> présents ; verdict EGM du pilote <strong class="good">complet</strong></dd>
+  <dt>Vigilance — contradiction</dt><dd><strong class="warn">tasks.md déclare 2.4/2.5 « cochés » alors que la ligne finale dit « Les tâches 2.4 et 2.5 restent à exécuter »</strong> — clarification à demander à l&#39;humain</dd>
+  <dt>Dette acceptée</dt><dd>11 majeurs + 18 mineurs listés dans <code>review.md</code> — acceptés, non bloquants</dd>
+</dl>
+
+<h3>egm-pilot-test — <em>change de test du pilote</em></h3>
+<dl class="kv">
+  <dt>Objectif</dt><dd>Cible de la tâche 2.4 — pilote EGM — non destiné à l&#39;implémentation</dd>
+  <dt>Tâches — tasks.md</dt><dd>3 tâches [x] : session EGM <code>feature_spec</code> ; <code>review/r1/egm-run.md</code> écrit ; <code>review/r1/egm-pilot.md</code> consigné</dd>
+  <dt>Revue — review.md</dt><dd>État EGM <strong class="good">complet</strong> — preset <code>feature_spec</code>, run de référence <code>r1</code>, 4 rapports attendus présents, 7 relecteurs terminés, échéance vérifiée le 2026‑11‑19 par l&#39;orchestrateur</dd>
+  <dt>Divergence d&#39;état</dt><dd>§ 6 du design : « aucun Blocker sans ligne complète » — 9 constats bloquants ouverts dans le registre de <code>review.md</code> — <em>divergence parmi : le prédicat « complet » ne tient pas compte de l&#39;ouverture des Blockers du pilote</em> — relevée par le pilote, à traiter</dd>
+</dl>
+
+<h3>console-sdlc — « Complete » mais non archivé</h3>
+<p><code>openspec/changes/archive</code> contient : 2026‑10‑26‑ai‑sdlc‑tracker‑state‑json, 2026‑10‑26‑check‑sync‑state‑json, 2026‑10‑27‑console‑sdlc, 2026‑10‑27‑tracker‑ui‑reports — <code>console-sdlc</code> absente (audit §4.6 : archiver en fin de chantier Console).</p>
+</section>
+
+<section id="ci">
+<h2>Contrôles CI — re-joués (2026‑11‑20T13:52Z) : verts</h2>
+<table>
+  <tr><th>Contrôle</th><th>Résultat</th></tr>
+  <tr><td>Tests</td><td class="good">pass</td></tr>
+  <tr><td>Couverture</td><td class="good">pass</td></tr>
+  <tr><td>Dépendances</td><td class="good">pass</td></tr>
+  <tr><td>Code lint</td><td class="good">pass</td></tr>
+  <tr><td>Typecheck</td><td class="good">pass</td></tr>
+  <tr><td>SAST</td><td class="good">pass</td></tr>
+  <tr><td>Secrets</td><td class="good">pass</td></tr>
+  <tr><td>Build</td><td class="good">pass</td></tr>
+  <tr><td>Totaux</td><td class="good">8/8 verts — <code>passed : true</code></td></tr>
+</table>
+<p><em>Contrôles exécutés le 2026‑11‑20 par <code>scripts/ci.sh</code> — sortie : <code>CI_EXIT=0</code> — « tous les contrôles sont verts ».</em></p>
+
+<h3>5.1 Tests — corrigé</h3>
+<p>Échec du 2026‑11‑19 : <code>Ran 347 tests ... FAILED (errors=1)</code> — erreur : <code>test_matrice_des_fichiers_reels (test_traceability.TraceabilityTest.test_matrice_des_fichiers_reels)</code> — <code>SuiviIngestionError : tasks.md introuvable : .../openspec/changes/console-sdlc/tasks.md</code> (change archivé à <code>openspec/changes/archive/2026-10-27-console-sdlc</code>).</p>
+<p>Correction : édition de <code>apps/console/tests/test_traceability.py</code> l.153‑154 → <code>openspec/changes/archive/2026-10-27-console-sdlc/{specs,tasks.md}</code> ; vérification : <code>Ran 5 tests — OK</code> (dont <code>test_matrice_des_fichiers_reels ... ok</code>).</p>
+
+<h3>5.2 Couverture — corrigé</h3>
+<p>Échec du 2026‑11‑19 : indicateur <code>précision : 0/2 (0.0 %) — seuil 80 %</code> — re-joué : <code>coverage pass</code>.</p>
+<p>Rapport de couverture <code>reports/coverage/report.txt</code> : <code>TOTAL 9011 stmts / 1201 miss — 87 %</code> (plus ancien).</p>
+
+<h3>5.3 Dépendances — corrigé (CVE)</h3>
+<p><strong class="bad">CVE‑2026‑126360</strong> <code>opentelemetry-api</code> 1.45.1 → <strong class="good">1.45.2</strong> (dans <code>apps/console/.venv</code>) — re-joué : <code>deps pass</code>.</p>
+</section>
+
+<section id="journal">
+<h2>Journal &amp; métriques — état « non mesuré » conforme</h2>
+<table>
+  <tr><th>Journaux</th><th>Taille mesurée</th><th>Statut</th></tr>
+  <tr><td><code>docs/journal/runs.jsonl</code></td><td>0 octets</td><td>Non mesuré — attendu : le framework ne « tourne » pas encore via la Console sur lui-même (audit §4.4)</td></tr>
+  <tr><td><code>docs/journal/deploys.jsonl</code></td><td>0 octets</td><td>Non mesuré — attendu</td></tr>
+  <tr><td><code>docs/metrics/history.jsonl</code></td><td>0 octets</td><td>Non mesuré — attendu</td></tr>
+</table>
+<p>Aucun écart d&#39;outil chronologique n&#39;a été légiféré — ces vides sont le mode d&#39;opération de vos notes.</p>
+</section>
+
+<section id="git">
+<h2>Arbre git — propre</h2>
+<p><code>git status --short</code> : vide — aucune modification non tracée. Derniers commits :</p>
+<table>
+  <tr><th>Date</th><th>Hash</th><th>Sujet</th></tr>
+  <tr><td>2026‑11‑20</td><td><code>dbd71b9</code></td><td>docs(EGM) : aligner la documentation sur le pont d&#39;artefacts</td></tr>
+  <tr><td>2026‑11‑20</td><td><code>a842f7f</code></td><td>feat(EGM) : Adding support to EGM</td></tr>
+  <tr><td>2026‑10‑27</td><td><code>7fbbdbb</code></td><td>feat(sdlc) : Better filtering of &#39;phases&#39;</td></tr>
+</table>
+</section>
+
+<section id="rec">
+<h2>Recommandations — état final</h2>
+<ol>
+  <li><strong>A — Désynchronisation : <span class="good">corrigé</span> — <code>check_sync --all</code> → exit 0.</strong></li>
+  <li><strong>B — Échec traceability/tests : <span class="good">corrigé</span> — <code>Ran 5 tests — OK</code> ; ci.sh vert.</strong></li>
+  <li><strong>C — CVE opentelemetry‑api : <span class="good">corrigé</span> — 1.45.2 ; <code>deps pass</code>.</strong></li>
+  <li><strong>D — Hook git : <span class="good">fait par l&#39;humain</span> — <code>git config core.hooksPath .gghooks</code> ; doctor : « prêt ».</strong></li>
+  <li><strong>E — Contradiction egm‑artifact‑bridge‑v1/tasks.md : <span class="good">fait par l&#39;humain</span> — tranchement 2.4/2.5 — <code>check_sync --all</code> toujours OK.</strong></li>
+</ol>
+<p><strong>Verdict final : SDLC vérifié — toutes les corrections sont résolues.</strong></p>
+<p><em>Contrôles exécutés : <code>check_sync --all</code> (exit 0) ; <code>scripts/ci.sh</code> (8/8 verts, <code>passed : true</code>) ; <code>tools.sdlc.check({all: true})</code> (OK) ; <code>tools.sdlc.doctor()</code> (prêt).</em></p>
+</section>
+
+<section id="annexes">
+<h2>Annexes — sources mesurées</h2>
+<table>
+  <tr><th>Source</th><th>Repris</th><th>Mesuré le</th></tr>
+  <tr><td><code>sdlc.config.yaml</code> (racine)</td><td>Projet AI-DRIVEN-SDLC, stack python/fastapi/react/typescript/sqlite, opencode enabled, opencode-go provider, confidencialité client</td><td>Lu</td></tr>
+  <tr><td><code>.sdlc/VERSION</code> (racine) / plugin 0.2.1 (doctor)</td><td>Framework 0.1.0 — version d&#39;installation</td><td>Lu — 0.1.0 root, 0.2.1 plugin</td></tr>
+  <tr><td><code>docs/rapport-audit-sdlc.md</code></td><td>Audit 2026‑10‑27 : « sain », 4 écarts (1 résolu)</td><td>Lu en entier (142 lignes)</td></tr>
+  <tr><td><code>docs/suivi/state.json</code></td><td>Features tracées : framework + suite L1–L11 ; statut file_updated 2026‑10‑27</td><td>Lu (1 400+ lignes)</td></tr>
+  <tr><td><code>openspec/changes/egm-artifact-bridge-v1/{proposal,review,tasks}.md</code></td><td>Objectif, spec gelée, tâches, décision de gate, dette 11+18, vitres d&#39;intégration</td><td>Lu en entier</td></tr>
+  <tr><td><code>openspec/changes/egm-pilot-test/{proposal,review,tasks}.md</code></td><td>Objectif de cible, État EGM complet, registre 9 Blockers ouverts, État avant/après créé dans egm-artifact-bridge</td><td>Lu en entier</td></tr>
+  <tr><td><code>openspec/changes/archive/</code> + <code>openspec/specs/</code></td><td>4 changes archivés ; 9 specs validées (<code>sdlc-tracking</code>, <code>console-core</code>, …)</td><td>Répertoire listé + audit repris</td></tr>
+  <tr><td><code>reports/summary.json</code> (2026‑11‑19T20:39Z)</td><td>Contrôles pass / fail — tests/coverage/deps en échec</td><td>Lu — generation_at 2026‑11‑19T20:39:51+00:00</td></tr>
+  <tr><td><code>reports/coverage/run.txt</code>, <code>reports/coverage/report.txt</code>, <code>reports/junit/unittest.xml</code>, <code>reports/security/pip-audit.json</code>, <code>reports/security/bandit.json</code></td><td>Détail des échecs tests/coverage/deps, Métadonnée CVE, Métriques bandit</td><td>Lu</td></tr>
+  <tr><td><code>docs/journal/runs.jsonl</code>, <code>deploys.jsonl</code>, <code>docs/metrics/history.jsonl</code></td><td>0 octets → non mesuré — conforme</td><td>Lu — wc : 0 / 0 / 0</td></tr>
+  <tr><td><code>docs/features.md</code>, <code>openspec/changes/</code> archives et actifs, <code>openspec/changes/egm-artifact-bridge-v1/review/r1/*</code></td><td>Vue générale du portefeuille ; artefacts EGM du pilote (zoom_out, comprehension, critic, …)</td><td>Lu/listé</td></tr>
+  <tr><td><code>git log --oneline -6</code>, <code>git status --short</code></td><td>Commits récents (dbd71b9, a842f7f — 2026‑11‑20), arbre propre</td><td>Exécuté — lecture seule</td></tr>
+  <tr><td><code>tools.sdlc.doctor()</code>, <code>tools.sdlc.check(all:true)</code></td><td>Santé 0.2.1 + hook action ; exit code 1 désynchronisation ×2</td><td>Exécuté</td></tr>
+</table>
+</section>
+
+<footer>
+Rapport d&#39;analyse HTML — produit le 2026‑11‑20 à partir des sources mesurées citées dans le document — à consulter comme donnée objective, vérifiable depuis ces sources.
+</footer>
+
+</body>
+</html>

@@ -150,8 +150,8 @@ class TraceabilityTest(unittest.TestCase):
             )
 
     def test_matrice_des_fichiers_reels(self) -> None:
-        specs = sorted((REPO_ROOT / "openspec/changes/console-sdlc/specs").glob("*/spec.md"))
-        tasks = [REPO_ROOT / "openspec/changes/console-sdlc/tasks.md"]
+        specs = sorted((REPO_ROOT / "openspec/changes/archive/2026-10-27-console-sdlc/specs").glob("*/spec.md"))
+        tasks = [REPO_ROOT / "openspec/changes/archive/2026-10-27-console-sdlc/tasks.md"]
         manifest = REPO_ROOT / "docs/suivi/traceability.yaml"
         matrix = build_traceability_matrix(
             spec_paths=specs,

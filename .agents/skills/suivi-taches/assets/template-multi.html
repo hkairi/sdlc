@@ -17,8 +17,8 @@
     --brand:#0f4c81; --brand2:#1379b0; --brandbg:#e8f1fb; --brandline:#c7dcf3;
     --done:#1f9d55; --donebg:#e6f6ec; --doing:#2b6cb0; --doingbg:#e6effa;
     --warn:#b7791f; --warnbg:#fdf3e0; --bad:#c0392b; --badbg:#fdecea;
-    --review:#6b4fbb; --reviewbg:#f0ecfb; --todo:#5c6b7a; --turn:#eef2f8;
-    --nav:#0f4c81; --nav2:#0a2c4d;
+    --review:#6b4fbb; --reviewbg:#f0ecfb; --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#7a5cc4; --s5:#94a3b3;
+    --nav:#0f4c81; --nav2:#0a2c4d; --grid:#e9edf3; --todo:#5c6b7a; --turn:#eef2f8;
     --shadow:0 1px 3px rgba(16,24,40,.08),0 8px 24px rgba(16,24,40,.05);
     --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
     --rail-w:300px;
@@ -30,8 +30,9 @@
       --brand:#3b82c4; --brand2:#4b9ad6; --brandbg:#1d2a38; --brandline:#2f4a63;
       --done:#3cc479; --donebg:#16281e; --doing:#5b9be0; --doingbg:#182636;
       --warn:#e0b25c; --warnbg:#2b2414; --bad:#e66767; --badbg:#2e1b19;
-      --review:#a48be8; --reviewbg:#241d3a; --todo:#a3adb8; --turn:#24282e;
-      --nav:#12293f; --nav2:#0d1a26;
+      --review:#a48be8; --reviewbg:#241d3a;
+      --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#9a7ce0; --s5:#6b7684;
+      --nav:#12293f; --nav2:#0d1a26; --grid:#2a2f36; --todo:#a3adb8; --turn:#24282e;
       --shadow:0 1px 3px rgba(0,0,0,.4);
     }
   }
@@ -41,8 +42,9 @@
     --brand:#3b82c4; --brand2:#4b9ad6; --brandbg:#1d2a38; --brandline:#2f4a63;
     --done:#3cc479; --donebg:#16281e; --doing:#5b9be0; --doingbg:#182636;
     --warn:#e0b25c; --warnbg:#2b2414; --bad:#e66767; --badbg:#2e1b19;
-    --review:#a48be8; --reviewbg:#241d3a; --todo:#a3adb8; --turn:#24282e;
-    --nav:#12293f; --nav2:#0d1a26;
+    --review:#a48be8; --reviewbg:#241d3a;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#9a7ce0; --s5:#6b7684;
+    --nav:#12293f; --nav2:#0d1a26; --grid:#2a2f36; --todo:#a3adb8; --turn:#24282e;
     --shadow:0 1px 3px rgba(0,0,0,.4);
   }
 
@@ -110,6 +112,16 @@
   .phead h1{font-size:22px;line-height:1.2;margin:2px 0 4px}
   .phead .sub{margin:0;color:var(--muted);font-size:13px}
   .eyebrow{margin:0;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
+
+  /* ================= Tableaux ================= */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  table{width:100%;border-collapse:collapse;font-size:12.3px}
+  thead th{background:var(--soft);text-align:left;font-size:10.5px;text-transform:uppercase;
+    letter-spacing:.06em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  tbody td{padding:8px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:var(--soft)}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
   /* ================= Badges, boutons, notes ================= */
   .badge{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;
