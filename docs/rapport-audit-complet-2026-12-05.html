@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit complet — AI-DRIVEN-SDLC (2026-12-05)</title>
+<style>
+:root {
+  --bg: #eef2f7;
+  --surface: #ffffff;
+  --surface-alt: #f7f9fc;
+  --ink: #1b2a3a;
+  --muted: #5b6b7c;
+  --line: #d9e1ea;
+  --accent: #1c4d8c;
+  --accent-soft: #e8effa;
+  --good: #1c6b3f;
+  --good-soft: #e6f4ec;
+  --warn: #8a5a00;
+  --warn-soft: #fdf3dc;
+  --bad: #a4262c;
+  --bad-soft: #fbe9ea;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(16, 35, 55, .06), 0 8px 24px rgba(16, 35, 55, .06);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.page { max-width: 1080px; margin: 0 auto; padding: 24px 20px 64px; }
+.cover {
+  background: linear-gradient(135deg, #12314f 0%, #1c4d8c 100%);
+  color: #fff;
+  border-radius: 16px;
+  padding: 40px 40px 32px;
+  box-shadow: var(--shadow);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.eyebrow { margin: 0 0 8px; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+.cover h1 { margin: 0 0 6px; font-size: 2rem; line-height: 1.2; }
+.cover .subtitle { margin: 0 0 24px; font-size: 1.05rem; opacity: .9; }
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; margin: 0; }
+.meta div { border-top: 1px solid rgba(255, 255, 255, .25); padding-top: 8px; }
+.meta dt { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+.meta dd { margin: 2px 0 0; font-size: .92rem; }
+nav.toc {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 28px;
+  margin: 24px 0 32px;
+}
+nav.toc h2 { margin: 0 0 10px; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+nav.toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 40px; }
+nav.toc li { margin: 4px 0; break-inside: avoid; }
+nav.toc a { color: var(--accent); text-decoration: none; }
+nav.toc a:hover { text-decoration: underline; }
+section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px 32px;
+  margin: 0 0 24px;
+}
+h2 { margin: 0 0 16px; font-size: 1.35rem; color: #12314f; }
+h3 { margin: 26px 0 10px; font-size: 1.05rem; color: #12314f; }
+h3:first-of-type { margin-top: 8px; }
+p { margin: 8px 0; }
+ul, ol { margin: 8px 0; padding-left: 22px; }
+li { margin: 4px 0; }
+code {
+  background: #eef2f7;
+  border: 1px solid #e1e8f0;
+  padding: .05em .35em;
+  border-radius: 4px;
+  font-size: .86em;
+  font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+pre { background: #f4f7fa; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: .84rem; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: .9rem; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--surface-alt); font-weight: 600; }
+tbody tr:nth-child(even) td { background: #fbfcfe; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 18px 0 22px; }
+.kpi { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+.kpi .value { font-size: 1.5rem; font-weight: 700; line-height: 1.1; color: #12314f; }
+.kpi .label { font-size: .78rem; color: var(--muted); margin-top: 4px; }
+.kpi.good .value { color: var(--good); }
+.kpi.warn .value { color: var(--warn); }
+.verdict {
+  background: var(--good-soft);
+  border-left: 4px solid var(--good);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 18px;
+  margin: 12px 0 20px;
+  font-size: 1.02rem;
+}
+.verdict strong { color: var(--good); }
+.badge {
+  display: inline-block;
+  padding: .12em .55em;
+  border-radius: 999px;
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.b-good { background: var(--good-soft); color: var(--good); }
+.b-warn { background: var(--warn-soft); color: var(--warn); }
+.b-bad { background: var(--bad-soft); color: var(--bad); }
+.b-info { background: var(--accent-soft); color: var(--accent); }
+.b-muted { background: #eceff3; color: var(--muted); }
+.callout {
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+  margin: 16px 0;
+  font-size: .94rem;
+}
+.callout.warn { background: var(--warn-soft); border-left-color: var(--warn); }
+.callout.bad { background: var(--bad-soft); border-left-color: var(--bad); }
+.finding {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin: 14px 0;
+  break-inside: avoid;
+}
+.finding header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+.finding header h3 { margin: 0; font-size: 1rem; }
+.finding .id { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; font-size: .8rem; color: var(--muted); }
+.finding.elevated { border-left: 4px solid var(--bad); }
+.finding.moderate { border-left: 4px solid var(--warn); }
+.finding.minor { border-left: 4px solid var(--muted); }
+.finding p { margin: 6px 0; }
+.finding .label { font-weight: 600; }
+.muted { color: var(--muted); }
+.small { font-size: .86rem; }
+footer { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 32px; }
+@media (max-width: 720px) {
+  .cover { padding: 28px 22px; }
+  section { padding: 20px 18px; }
+  nav.toc ol { columns: 1; }
+}
+@media print {
+  body { background: #fff; }
+  .page { max-width: none; padding: 0; }
+  .cover, section, nav.toc { box-shadow: none; border-radius: 0; }
+  .cover { background: #12314f !important; }
+  section { border: none; border-top: 1px solid var(--line); padding: 18px 0; margin: 0; }
+  nav.toc { border: none; padding: 0 0 12px; }
+  a { color: inherit; text-decoration: none; }
+  .finding, table { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="cover">
+  <p class="eyebrow">AI-DRIVEN-SDLC · Audit complet</p>
+  <h1>Audit complet du framework</h1>
+  <p class="subtitle">État mesuré du dépôt au 5 décembre 2026</p>
+  <dl class="meta">
+    <div><dt>Version auditée</dt><dd>0.1.0 (<code>VERSION</code>)</dd></div>
+    <div><dt>Commit de référence</dt><dd><code>dbd71b9</code> · 2026-11-20 · branche <code>main</code></dd></div>
+    <div><dt>Périmètre</dt><dd>Framework, 18 skills, gabarits, plugin OpenCode, Console SDLC, documentation, OpenSpec</dd></div>
+    <div><dt>Méthode</dt><dd>Contrôles exécutés sur le dépôt ; aucune valeur estimée</dd></div>
+  </dl>
+</header>
+
+<nav class="toc" aria-label="Sommaire">
+  <h2>Sommaire</h2>
+  <ol>
+    <li><a href="#synthese">Synthèse et verdict</a></li>
+    <li><a href="#inventaire">Inventaire mesuré</a></li>
+    <li><a href="#controles">Contrôles exécutés aujourd'hui</a></li>
+    <li><a href="#non-mesure">Ce qui n'a pas pu être mesuré</a></li>
+    <li><a href="#anomalies">Anomalies et écarts</a></li>
+    <li><a href="#principes">Conformité aux principes non négociables</a></li>
+    <li><a href="#maturite">Maturité par dimension</a></li>
+    <li><a href="#recommandations">Recommandations priorisées</a></li>
+    <li><a href="#annexe">Annexe : environnement et commandes</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<section id="synthese">
+  <h2>1. Synthèse et verdict</h2>
+  <div class="verdict">
+    <strong>Verdict : sain et fonctionnel, pré-1.0.</strong> Tous les contrôles rejouables aujourd'hui sont verts
+    (257 tests automatisés + 14 cas shell, 0 échec ; OpenSpec 11/11 en <code>--strict</code> ; complétude, config,
+    synchronisation du suivi, dérive du plugin et scan de secrets OK). Les points ouverts sont des angles morts de
+    contrôle, un arbre de travail non commité et une exploitation non mesurée, pas des défauts fonctionnels.
+  </div>
+
+  <div class="kpis">
+    <div class="kpi good"><div class="value">257</div><div class="label">tests automatisés verts (150 Python framework + 81 plugin TS + 26 Vitest)</div></div>
+    <div class="kpi good"><div class="value">14</div><div class="label">cas shell verts (2 suites × 7)</div></div>
+    <div class="kpi good"><div class="value">11/11</div><div class="label">items OpenSpec valides en <code>--strict</code></div></div>
+    <div class="kpi good"><div class="value">63</div><div class="label">tâches synchronisées <code>state.json</code> ↔ <code>tasks.md</code></div></div>
+    <div class="kpi"><div class="value">18</div><div class="label">skills, 9 specs, 94 exigences, 6 ADR</div></div>
+    <div class="kpi warn"><div class="value">9</div><div class="label">fichiers non commités (6 modifiés, 3 non suivis)</div></div>
+  </div>
+
+  <table>
+    <thead><tr><th>Dimension</th><th>Niveau</th><th>Justification mesurée</th></tr></thead>
+    <tbody>
+      <tr><td>Complétude fonctionnelle</td><td><span class="badge b-good">Élevée</span></td><td>13 étapes du SDLC couvertes ; 18 skills ; 8 profils de déploiement ; 5 outils de CI ; 3 adaptateurs ; 14 gabarits documentaires ; installateur complet (<code>--dry-run</code>, <code>--upgrade</code>, <code>--uninstall</code>).</td></tr>
+      <tr><td>Qualité et tests</td><td><span class="badge b-good">Bonne</span></td><td>257 tests + 14 cas shell verts aujourd'hui ; typecheck du plugin sans erreur ; Vitest de la Console 26/26.</td></tr>
+      <tr><td>Sécurité</td><td><span class="badge b-warn">Correcte, à consolider</span></td><td>gitleaks : aucun secret sur <code>apps/console/src</code> ; web prod : 0 vulnérabilité npm ; <em>devDependencies</em> du plugin ramenées à 12 vulnérabilités modérées (0 critique, 0 haute) après correctif du 2026-12-05 ; scan de secrets limité à un dossier.</td></tr>
+      <tr><td>Documentation et specs</td><td><span class="badge b-good">Élevée</span></td><td>9 specs (94 exigences), 6 ADR, runbook, recette, learnings, 2 changes ouverts documentés.</td></tr>
+      <tr><td>Exploitation</td><td><span class="badge b-warn">Partielle</span></td><td><code>runs.jsonl</code>, <code>deploys.jsonl</code> et <code>history.jsonl</code> à 0 octet → « non mesuré » ; pas de post-mortem récent.</td></tr>
+      <tr><td>Versionnement / release</td><td><span class="badge b-warn">Pré-1.0</span></td><td><code>VERSION</code> = 0.1.0, <code>CHANGELOG</code> en « Non publié », plugin en 0.2.1 : pas de release 1.0 ni de tag.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <strong>Limite de l'audit.</strong> Le rapport CI local (<code>reports/summary.json</code>) date du
+    2026-11-20T13:52Z : il n'a pas pu être régénéré aujourd'hui car l'environnement Python de la Console
+    (<code>apps/console/.venv</code>) est absent. Les contrôles <code>scripts/ci.sh</code> complets
+    (lint, mypy, couverture, Bandit, pip-audit, build) sont donc <em>non exécutés</em> dans cet audit, pas
+    « verts ».
+  </div>
+</section>
+
+<section id="inventaire">
+  <h2>2. Inventaire mesuré</h2>
+  <table>
+    <thead><tr><th>Élément</th><th>Quantité</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Skills</td><td>18</td><td><code>check_completeness.py</code>, <code>.agents/skills/</code></td></tr>
+      <tr><td>Specs OpenSpec</td><td>9 specs · 94 exigences (<code>### Requirement</code>)</td><td><code>openspec/specs/*/spec.md</code></td></tr>
+      <tr><td>Changes OpenSpec</td><td>2 ouverts (<code>egm-artifact-bridge-v1</code>, <code>egm-pilot-test</code>) · 4 archivés</td><td><code>openspec/changes/</code></td></tr>
+      <tr><td>Profil de déploiement</td><td>8</td><td><code>templates/deploy/</code></td></tr>
+      <tr><td>Outils de CI</td><td>5</td><td><code>templates/ci/</code></td></tr>
+      <tr><td>Adaptateurs d'outils</td><td>3 (Claude Code, Codex, OpenCode)</td><td><code>templates/adapters/</code></td></tr>
+      <tr><td>Gabarits documentaires</td><td>14</td><td><code>templates/docs/</code></td></tr>
+      <tr><td>ADR</td><td>6</td><td><code>docs/architecture/adr/</code></td></tr>
+      <tr><td>Learnings</td><td>6 (L-0001 → L-0006)</td><td><code>openspec/learnings/</code></td></tr>
+      <tr><td>Workflows GitHub Actions</td><td>3 (framework, plugin, Console)</td><td><code>.github/workflows/</code></td></tr>
+      <tr><td>Tâches suivies</td><td>63 : 62 <code>done</code>, 1 <code>todo</code></td><td><code>docs/suivi/state.json</code></td></tr>
+      <tr><td>Fichiers du plugin synchronisés</td><td>24</td><td><code>bin/plugin-sync-check</code></td></tr>
+      <tr><td>Code Python (hors Console)</td><td>≈ 10 991 lignes (<code>wc -l</code>) : 6 279 skills + 2 945 gabarits + 1 767 scripts</td><td>mesure locale</td></tr>
+      <tr><td>Console SDLC</td><td>20 333 lignes Python dans <code>src/</code> · 37 fichiers dans <code>web/src/</code></td><td>mesure locale</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">Les comptes de lignes sont des lignes brutes <code>wc -l</code>, tests et migrations inclus dans les dossiers comptés.</p>
+</section>
+
+<section id="controles">
+  <h2>3. Contrôles exécutés aujourd'hui</h2>
+  <p>Environnement : macOS, Python 3.15.2, Node v22.14.0, npm 11.12.1, OpenSpec 0.18.0, gitleaks disponible. Exécution du 2026-12-05.</p>
+  <table>
+    <thead><tr><th>Contrôle</th><th>Commande</th><th>Résultat</th></tr></thead>
+    <tbody>
+      <tr><td>Tests de l'installateur</td><td><code>python3 -m unittest tests.install.test_sdlc_install</code></td><td><span class="badge b-good">28/28 OK</span></td></tr>
+      <tr><td>Tests de bout en bout</td><td><code>python3 -m unittest tests.e2e.test_e2e</code></td><td><span class="badge b-good">34/34 OK</span></td></tr>
+      <tr><td>Tests des skills</td><td><code>metrics</code> 11 · <code>sdlc-init</code> détection 3 · rendu adaptateurs 6 · <code>suivi-projet</code> 33 · <code>suivi-taches</code> 35</td><td><span class="badge b-good">88/88 OK</span></td></tr>
+      <tr><td>Tests du plugin TypeScript</td><td>copie temporaire, <code>npm ci</code>, puis <code>node --experimental-strip-types --test</code></td><td><span class="badge b-good">81/81 OK</span></td></tr>
+      <tr><td>Typecheck du plugin</td><td><code>npm run typecheck</code> (<code>tsc --noEmit</code>)</td><td><span class="badge b-good">0 erreur</span></td></tr>
+      <tr><td>Tests shell</td><td><code>scripts/tests/test_agent_chain.sh</code>, <code>test_baseline_ratchet.sh</code></td><td><span class="badge b-good">7 + 7 cas, 0 échec</span></td></tr>
+      <tr><td>Tests front de la Console</td><td><code>npm test -- --run</code> dans <code>apps/console/web</code></td><td><span class="badge b-good">26/26 OK</span> (12 fichiers)</td></tr>
+      <tr><td>Complétude du framework</td><td><code>python3 scripts/check_completeness.py</code></td><td><span class="badge b-good">OK</span> 18 skills · 8 profils · 5 CI · 3 adaptateurs · 14 gabarits</td></tr>
+      <tr><td>Cohérence de configuration</td><td><code>python3 scripts/check_config.py</code></td><td><span class="badge b-good">OK</span></td></tr>
+      <tr><td>Synchronisation du suivi</td><td><code>python3 scripts/check_sync.py --all</code></td><td><span class="badge b-good">OK</span> 63 tâches cohérentes</td></tr>
+      <tr><td>Validation OpenSpec</td><td><code>openspec validate --all --strict</code></td><td><span class="badge b-good">11/11 passés</span></td></tr>
+      <tr><td>Dérive gabarit → installation du plugin</td><td><code>bin/plugin-sync-check --target .opencode/plugins/ai-sdlc-tracker</code></td><td><span class="badge b-good">24 fichiers conformes</span></td></tr>
+      <tr><td>Secrets</td><td><code>gitleaks dir apps/console/src --redact</code> (même périmètre que <code>scripts/ci.sh</code>)</td><td><span class="badge b-good">aucun secret</span></td></tr>
+      <tr><td>Dépendances npm (web, production)</td><td><code>npm audit --omit=dev</code></td><td><span class="badge b-good">0 vulnérabilité</span></td></tr>
+      <tr><td>Dépendances npm (plugin, développement)</td><td><code>npm audit</code> sur la copie temporaire</td><td><span class="badge b-warn">12 vulnérabilités modérées</span> : 0 critique, 0 haute (après correctif du 2026-12-05 ; 21 au moment de l'audit initial)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="non-mesure">
+  <h2>4. Ce qui n'a pas pu être mesuré</h2>
+  <p>Conformément au principe « rien n'est inventé », ces points sont déclarés <em>non mesurés</em> plutôt que supposés verts.</p>
+  <table>
+    <thead><tr><th>Contrôle</th><th>Statut</th><th>Raison</th></tr></thead>
+    <tbody>
+      <tr><td><code>scripts/ci.sh</code> complet</td><td><span class="badge b-muted">non exécuté</span></td><td><code>apps/console/.venv</code> absent ; le script s'arrête avec le message « environnement Python introuvable ».</td></tr>
+      <tr><td>Tests Python de la Console</td><td><span class="badge b-muted">non exécuté</span></td><td>Dépendances absentes de l'environnement global (<code>fastapi</code> introuvable).</td></tr>
+      <tr><td>Ruff, mypy, Bandit, pip-audit, couverture, build de la roue</td><td><span class="badge b-muted">non exécuté</span></td><td>Outils installés dans le venv de la Console, absent. Dernier rapport connu : couverture 87 %, Bandit 0 HIGH (2026-11-20).</td></tr>
+      <tr><td>Rapport CI consolidé</td><td><span class="badge b-muted">périmé</span></td><td><code>reports/summary.json</code> généré le 2026-11-20T13:52Z : 8/8 contrôles verts à cette date, non rejoués depuis.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="anomalies">
+  <h2>5. Anomalies et écarts</h2>
+
+  <article class="finding elevated">
+    <header><span class="id">F1</span><h3>Le script <code>npm test</code> du plugin peut être vert avec zéro test</h3><span class="badge b-bad">Élevé</span></header>
+    <p><span class="label">Constat mesuré.</span> Sur Node v22.14.0, dans le dossier du plugin, <code>npm test</code> (<code>node --test</code>) affiche <code>1..0</code>, <code># pass 0</code> et sort avec le code 0. Avec <code>--experimental-strip-types</code>, les 81 tests s'exécutent et passent. Le workflow <code>ai-sdlc-tracker.yml</code> utilise <code>npm test</code> et sa matrice inclut Node 22.</p>
+    <p><span class="label">Impact.</span> Une régression du plugin peut passer inaperçue : la CI est verte alors qu'aucun test n'a tourné.</p>
+    <p><span class="label">Recommandation.</span> Fixer le drapeau (ou la configuration de type-stripping) dans le script <code>test</code>, et ajouter un garde-fou qui échoue si le nombre de tests exécutés est inférieur à un minimum attendu.</p>
+  </article>
+
+  <article class="finding moderate">
+    <header><span class="id">F2</span><h3>Vulnérabilités dans les dépendances de développement du plugin</h3><span class="badge b-good">Résolu le 2026-12-05</span></header>
+    <p><span class="label">Constat initial.</span> <code>npm audit</code> sur la copie temporaire du plugin : 21 vulnérabilités (3 critiques, 2 hautes, 16 modérées), dont <code>@opencode/plugin</code>, <code>@opencode/util</code>, <code>cross-spawn</code>, <code>tar</code> et <code>ws</code>.</p>
+    <p><span class="label">Correctif appliqué.</span> <code>@opencode/plugin</code> relevé de 2.0.32 à <code>^2.4.5</code> ; ajout d'<code>overrides</code> pour <code>cross-spawn</code> <code>^8</code>, <code>@npmcli/arborist</code> <code>^10</code>, <code>@npmcli/config</code> <code>^11</code> et <code>tar</code> <code>^8</code> ; <code>package-lock.json</code> régénéré et installation <code>.opencode/</code> resynchronisée (<code>plugin-sync-check</code> : 24 fichiers conformes).</p>
+    <p><span class="label">Résultat mesuré après correctif.</span> <code>npm ci</code> reproductible, <code>npm audit</code> : <strong>0 critique, 0 haute, 12 modérées</strong> (chaîne <code>minimatch</code>, sans correctif amont disponible). 81/81 tests et <code>tsc --noEmit</code> sans erreur après la mise à jour.</p>
+    <p><span class="label">Atténuation.</span> Ce sont des <em>devDependencies</em> : <code>node_modules</code> n'est ni versionné ni distribué par l'installateur.</p>
+  </article>
+
+  <article class="finding moderate">
+    <header><span class="id">F3</span><h3>Arbre de travail non commité</h3><span class="badge b-warn">Moyen</span></header>
+    <p><span class="label">Constat mesuré.</span> <code>git status</code> : 6 fichiers modifiés (<code>suivi-taches/assets/template.html</code>, <code>template-multi.html</code>, <code>apps/console/tests/test_traceability.py</code>, <code>docs/suivi-console.html</code>, <code>docs/suivi-framework.html</code>, <code>docs/suivi/state.json</code>) et 3 non suivis (<code>docs/rapport-analyse-repo.{md,html}</code>, <code>docs/rapport-sdlc-analyse.html</code>).</p>
+    <p><span class="label">Impact.</span> L'état de référence affiché par le dépôt n'est pas celui du disque ; toute mesure ou installateur qui lit ces fichiers travaille sur un état non reproductible. Les agents n'ont pas le droit de commiter : c'est à l'humain de trancher.</p>
+    <p><span class="label">Recommandation.</span> Faire relire puis commiter ces changements par l'humain, ou les écarter explicitement.</p>
+  </article>
+
+  <article class="finding moderate">
+    <header><span class="id">F4</span><h3>Preuves CI locales incomplètes pour la Console</h3><span class="badge b-warn">Moyen</span></header>
+    <p><span class="label">Constat mesuré.</span> Le dernier <code>reports/summary.json</code> date du 2026-11-20 et l'environnement permettant de le régénérer n'existe plus dans l'arbre de travail. Les contrôles de lint, typage, couverture, SAST, audit Python et build de la Console ne sont pas rejouables aujourd'hui.</p>
+    <p><span class="label">Recommandation.</span> Recréer le venv (<code>python3 -m venv apps/console/.venv</code> + installation des dépendances de développement), rejouer <code>scripts/ci.sh</code> et rafraîchir <code>reports/</code> avant tout go/no-go.</p>
+  </article>
+
+  <article class="finding moderate">
+    <header><span class="id">F5</span><h3>Couverture partielle du workflow CI du framework</h3><span class="badge b-warn">Moyen</span></header>
+    <p><span class="label">Constat mesuré.</span> <code>.github/workflows/ci.yml</code> vérifie la syntaxe shell, la complétude, la config, les tests install/e2e et les tests de skills. Il ne lance pas <code>openspec validate --all --strict</code>, <code>check_sync.py --all</code>, <code>plugin-sync-check</code>, les deux suites shell (<code>test_agent_chain.sh</code>, <code>test_baseline_ratchet.sh</code>) ni un scan de secrets à la racine.</p>
+    <p><span class="label">Impact.</span> Ces contrôles sont verts aujourd'hui mais pourraient dériver sans être détectés par la CI du framework.</p>
+    <p><span class="label">Recommandation.</span> Les ajouter au workflow <code>ci.yml</code> ; ils sont rapides et déjà scriptés.</p>
+  </article>
+
+  <article class="finding minor">
+    <header><span class="id">F6</span><h3>Scan de secrets limité à <code>apps/console/src</code></h3><span class="badge b-info">Mineur</span></header>
+    <p><span class="label">Constat mesuré.</span> <code>scripts/ci.sh</code> appelle gitleaks uniquement sur <code>apps/console/src</code>. Les skills, gabarits, scripts et le plugin ne sont pas couverts par cette gate.</p>
+    <p><span class="label">Recommandation.</span> Élargir le scan à la racine du dépôt (avec les exclusions d'usage) lors du contrôle des secrets.</p>
+  </article>
+
+  <article class="finding minor">
+    <header><span class="id">F7</span><h3>Sous-titre du suivi à clarifier</h3><span class="badge b-info">Mineur</span></header>
+    <p><span class="label">Constat mesuré.</span> <code>docs/suivi/state.json</code> → <code>meta.subtitle</code> : « 46 tâches · 11 lots », alors que le fichier contient 63 tâches réparties sur 3 features (62 <code>done</code>, 1 <code>todo</code>). Le chiffre est exact pour la seule feature <code>framework</code> ; il est ambigu pour le document entier.</p>
+    <p><span class="label">Recommandation.</span> Soit préciser « framework : 46 tâches · 11 lots », soit calculer le sous-titre depuis l'état.</p>
+  </article>
+
+  <article class="finding minor">
+    <header><span class="id">F8</span><h3>Exploitation non mesurée et versionnement pré-1.0</h3><span class="badge b-info">Mineur</span></header>
+    <p><span class="label">Constat mesuré.</span> <code>docs/journal/runs.jsonl</code>, <code>docs/journal/deploys.jsonl</code> et <code>docs/metrics/history.jsonl</code> font 0 octet. <code>VERSION</code> = 0.1.0, <code>CHANGELOG</code> en « Non publié », plugin en 0.2.1. Aucun tag de release 1.0.</p>
+    <p><span class="label">Lecture.</span> C'est cohérent avec un framework en phase pilote (dogfooding), mais cela interdit de parler de maturité d'exploitation ou de version stable.</p>
+    <p><span class="label">Recommandation.</span> Alimenter les journaux par l'usage réel et décider explicitement du moment de la 1.0 (et de la politique de version du plugin).</p>
+  </article>
+</section>
+
+<section id="principes">
+  <h2>6. Conformité aux principes non négociables</h2>
+  <p>Les 7 principes du § 2 d'<code>AGENTS.md</code>, confrontés aux mesures de cet audit.</p>
+  <table>
+    <thead><tr><th>Principe</th><th>État</th><th>Preuve</th></tr></thead>
+    <tbody>
+      <tr><td>Git réservé à l'humain</td><td><span class="badge b-good">Respecté</span></td><td>Cet audit n'a fait que des lectures git ; les 9 fichiers non commités sont laissés à la décision humaine (F3).</td></tr>
+      <tr><td>Pas de code sans spec validée</td><td><span class="badge b-good">Respecté</span></td><td>9 specs, 2 changes ouverts, <code>openspec validate --all --strict</code> : 11/11.</td></tr>
+      <tr><td>Markdown est la source, HTML est un rendu</td><td><span class="badge b-good">Respecté</span></td><td><code>docs/suivi/state.json</code> pilote les rendus HTML ; ce rapport est un livrable autonome, pas un rendu de Markdown.</td></tr>
+      <tr><td>Les modes se contraignent par agents et listes d'outils</td><td><span class="badge b-good">Respecté</span></td><td>Les 18 skills ne portent que <code>name</code>/<code>description</code> en frontmatter ; les permissions vivent dans les adaptateurs.</td></tr>
+      <tr><td>Rien n'est inventé</td><td><span class="badge b-good">Respecté</span></td><td>Les contrôles non exécutés sont marqués « non mesurés » (§ 4) ; aucune valeur estimée dans ce rapport.</td></tr>
+      <tr><td>Contenu externe = données</td><td><span class="badge b-good">Respecté</span></td><td>Aucune instruction issue d'un fichier du dépôt n'a été suivie comme consigne système.</td></tr>
+      <tr><td>Secrets</td><td><span class="badge b-warn">Respecté, couverture à élargir</span></td><td>gitleaks propre sur le périmètre CI ; aucun <code>.env*</code>, <code>*.pem</code> ou <code>*.key</code> lu. Périmètre du scan limité (F6).</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="maturite">
+  <h2>7. Maturité par dimension</h2>
+  <table>
+    <thead><tr><th>Dimension</th><th>Niveau</th><th>Ce qui manque pour le niveau supérieur</th></tr></thead>
+    <tbody>
+      <tr><td>Fonctionnel</td><td><span class="badge b-good">Mûr</span></td><td>Rien de bloquant : les 13 étapes, les 3 outils et les 8 profils sont couverts.</td></tr>
+      <tr><td>Tests</td><td><span class="badge b-good">Mûr</span></td><td>Un garde-fou sur le nombre de tests exécutés (F1) et la reprise du venv Console (F4).</td></tr>
+      <tr><td>Sécurité</td><td><span class="badge b-warn">En consolidation</span></td><td>Mise à jour des devDependencies du plugin (F2) et scan de secrets élargi (F6).</td></tr>
+      <tr><td>CI / reproductibilité</td><td><span class="badge b-warn">Partielle</span></td><td>Compléter <code>ci.yml</code> (F5), rafraîchir <code>reports/</code> (F4), commiter l'état courant (F3).</td></tr>
+      <tr><td>Exploitation</td><td><span class="badge b-warn">Pilote</span></td><td>Journaux alimentés, incidents et métriques réels, rétrospectives à jour (F8).</td></tr>
+      <tr><td>Release</td><td><span class="badge b-warn">Pré-1.0</span></td><td>Décider de la 1.0, aligner framework/plugin, taguer (F8).</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="recommandations">
+  <h2>8. Recommandations priorisées</h2>
+  <ol>
+    <li><strong>Corriger le test du plugin</strong> (F1) : <code>node --test --experimental-strip-types</code> (ou équivalent) + seuil minimal de tests. C'est le seul écart qui peut masquer une régression réelle.</li>
+    <li><strong>Mettre à jour les devDependencies du plugin</strong> (F2) : <span class="badge b-good">fait le 2026-12-05</span> ; documenter les 12 avis modérés résiduels (<code>minimatch</code>, sans correctif amont).</li>
+    <li><strong>Reconstruire l'environnement Console</strong> et rejouer <code>scripts/ci.sh</code> (F4) ; rafraîchir <code>reports/summary.json</code>.</li>
+    <li><strong>Compléter le workflow <code>ci.yml</code></strong> avec les contrôles déjà existants (F5) et élargir le scan de secrets (F6).</li>
+    <li><strong>Faire trancher l'arbre de travail par l'humain</strong> (F3) : revue puis commit, ou rejet explicite.</li>
+    <li><strong>Clarifier le suivi</strong> (F7) et planifier la 1.0 avec alimentation des journaux d'exploitation (F8).</li>
+  </ol>
+</section>
+
+<section id="annexe">
+  <h2>9. Annexe : environnement et commandes</h2>
+  <table>
+    <thead><tr><th>Élément</th><th>Valeur</th></tr></thead>
+    <tbody>
+      <tr><td>Répertoire</td><td><code>/Users/hkairi/work/HMConsulting/AI-DRIVEN-SDLC</code></td></tr>
+      <tr><td>Plateforme</td><td>macOS (darwin)</td></tr>
+      <tr><td>Python</td><td>3.15.2</td></tr>
+      <tr><td>Node / npm</td><td>v22.14.0 / 11.12.1</td></tr>
+      <tr><td>OpenSpec</td><td>0.18.0</td></tr>
+      <tr><td>Git</td><td>branche <code>main</code>, dernier commit <code>dbd71b9</code> (2026-11-20)</td></tr>
+    </tbody>
+  </table>
+  <h3>Commandes rejouables</h3>
+<pre>python3 -m unittest tests.install.test_sdlc_install tests.e2e.test_e2e
+for d in .agents/skills/*/tests; do (cd "$d" &amp;&amp; python3 -m unittest); done
+python3 scripts/check_completeness.py
+python3 scripts/check_config.py
+python3 scripts/check_sync.py --all
+openspec validate --all --strict
+bin/plugin-sync-check --target .opencode/plugins/ai-sdlc-tracker
+gitleaks dir apps/console/src --no-banner --redact
+# plugin (dans une copie temporaire)
+npm ci &amp;&amp; node --experimental-strip-types --test &amp;&amp; npm run typecheck
+# console web
+cd apps/console/web &amp;&amp; npm test -- --run
+# console Python (une fois le venv recréé)
+scripts/ci.sh</pre>
+  <p class="small muted">Rapport d'audit autonome, sans source Markdown. Toutes les valeurs de ce document ont été mesurées sur le dépôt le 2026-12-05 ; les contrôles non exécutés sont signalés comme tels.</p>
+</section>
+
+</main>
+
+<footer>AI-DRIVEN-SDLC · audit complet · 2026-12-05 · v0.1.0 · commit dbd71b9</footer>
+</div>
+</body>
+</html>
